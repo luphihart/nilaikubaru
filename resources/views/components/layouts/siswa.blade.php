@@ -29,6 +29,7 @@
                 <a href="{{ route('siswa.beranda') }}" class="flex items-center gap-2 shrink-0">
                     <span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-kunyit text-teks font-judul font-bold text-sm shrink-0">N</span>
                     <span class="font-judul font-bold text-sm sm:text-base whitespace-nowrap">Nilaiku</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/85 font-medium tabular-nums">v{{ config('app.version') }}</span>
                 </a>
                 <nav class="hidden lg:flex items-center gap-1 text-sm">
                     @foreach ($tabs as $tab)

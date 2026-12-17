@@ -1,6 +1,10 @@
-# Nilaiku
+# Nilaiku `v2.1`
 
-**Nilaiku** adalah portal web manajemen nilai rapor, pemeringkatan akademik (per kelas & paralel jurusan), pendaftaran mandiri **Eligible SNBP** dengan dukungan verifikasi bukti prestasi, serta cetak **Transkrip Nilai Rapor PDF** untuk jenjang SMK/SMA.
+![Versi](https://img.shields.io/badge/versi-2.1-0E3B43?style=flat-square)
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square)
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square)
+
+**Nilaiku v2.1** adalah portal web manajemen nilai rapor, pemeringkatan akademik (per kelas & paralel jurusan), pendaftaran mandiri **Eligible SNBP** dengan dukungan verifikasi bukti prestasi, serta cetak **Transkrip Nilai Rapor PDF** untuk jenjang SMK/SMA.
 
 Dirancang dengan antarmuka modern yang tenang, responsif untuk desktop maupun smartphone, dan siap dijalankan di lingkungan lokal maupun shared hosting **cPanel**.
 

@@ -71,6 +71,7 @@
                 <div class="flex items-center gap-2.5">
                     <div class="flex h-7 w-7 items-center justify-center rounded-[10px] bg-kunyit text-teks font-judul font-bold text-sm">N</div>
                     <span class="font-judul font-bold text-base">Nilaiku</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/85 font-medium tabular-nums">v{{ config('app.version') }}</span>
                 </div>
                 <button type="button" @click="menuBuka = false" aria-label="Tutup menu" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] hover:bg-tinta-gelap cursor-pointer">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
@@ -87,7 +88,7 @@
                 <div class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-kunyit text-teks font-judul font-bold text-base shrink-0">N</div>
                 <div class="min-w-0">
                     <div class="font-judul font-bold leading-tight truncate">Nilaiku</div>
-                    <div class="text-xs text-white/75">Panel Admin</div>
+                    <div class="text-xs text-white/75 tabular-nums">Panel Admin · v{{ config('app.version') }}</div>
                 </div>
             </a>
             <div class="px-3 pt-3">

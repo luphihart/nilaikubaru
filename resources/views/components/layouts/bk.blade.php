@@ -17,9 +17,10 @@
     <header class="sticky top-0 z-30 bg-tinta/95 backdrop-blur-md text-white shadow-sm">
         <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-4">
             <div class="flex items-center gap-5">
-                <a href="{{ route('bk.beranda') }}" class="flex items-center gap-2.5">
+                <a href="{{ route('bk.beranda') }}" class="flex items-center gap-2">
                     <span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-kunyit text-teks font-judul font-bold text-sm">N</span>
                     <span class="font-judul font-bold text-base">Nilaiku</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/85 font-medium tabular-nums">v{{ config('app.version') }}</span>
                 </a>
                 <nav class="hidden md:flex items-center gap-1 text-sm">
                     <a href="{{ route('bk.beranda') }}" class="px-3 py-1.5 rounded-[10px] transition {{ request()->routeIs('bk.beranda') ? 'bg-white/20 font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">Beranda</a>

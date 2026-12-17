@@ -133,9 +133,10 @@
                 </div>
             </form>
 
-            <p class="mt-6 pt-5 border-t border-garis text-xs text-teks-redup leading-relaxed">
-                Lupa kata sandi atau akun belum aktif? Hubungi admin sekolah untuk bantuan reset kata sandi.
-            </p>
+            <div class="mt-6 pt-5 border-t border-garis flex flex-wrap items-center justify-between gap-2 text-xs text-teks-redup leading-relaxed">
+                <p>Lupa kata sandi atau akun belum aktif? Hubungi admin sekolah untuk bantuan reset kata sandi.</p>
+                <span class="font-medium text-teks-redup/80 tabular-nums shrink-0">Nilaiku v{{ config('app.version') }}</span>
+            </div>
         </div>
     </div>
 </x-layouts.guest>
