@@ -1,12 +1,21 @@
 <x-layouts.admin title="Audit Log">
     <div class="mb-6">
         <h1 class="font-judul text-2xl sm:text-3xl font-bold text-teks">Audit log</h1>
-        <p class="mt-1 text-sm text-teks-redup">Rekam jejak perubahan nilai, kunci semester, kuota, mapel prioritas, finalisasi SNBP, dan akun. Log tidak dapat diubah atau dihapus.</p>
+        <p class="mt-1 text-sm text-teks-redup">Rekam jejak aktivitas seluruh pengguna (Admin, Guru BK, Wali Kelas, dan Siswa): login, perubahan nilai, laporan siswa, pendaftaran SNBP, hingga unduh transkrip. Log tidak dapat diubah atau dihapus.</p>
     </div>
 
-    <form method="GET" action="{{ route('admin.audit-log.index') }}" class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3">
-        <div class="w-full sm:w-64">
-            <label for="audit_aksi" class="block text-xs font-medium text-teks-redup mb-1">Filter jenis aktivitas</label>
+    <form method="GET" action="{{ route('admin.audit-log.index') }}" class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-3">
+        <div class="w-full lg:w-44">
+            <label for="audit_role" class="block text-xs font-medium text-teks-redup mb-1">Peran pelaku</label>
+            <select id="audit_role" name="role" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <option value="">Semua peran</option>
+                @foreach ($roleList as $r)
+                    <option value="{{ $r->value }}" @selected($roleFilter === $r->value)>{{ $r->label() }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="w-full lg:w-56">
+            <label for="audit_aksi" class="block text-xs font-medium text-teks-redup mb-1">Jenis aktivitas</label>
             <select id="audit_aksi" name="aksi" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                 <option value="">Semua aktivitas</option>
                 @foreach ($daftarAksi as $a)
@@ -14,8 +23,12 @@
                 @endforeach
             </select>
         </div>
+        <div class="w-full sm:col-span-2 lg:flex-1 lg:min-w-[180px]">
+            <label for="audit_q" class="block text-xs font-medium text-teks-redup mb-1">Cari nama / username pelaku</label>
+            <input id="audit_q" type="search" name="q" value="{{ $cari }}" placeholder="Nama atau NIS / username..." class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+        </div>
         <x-tombol type="submit" jenis="sekunder" class="w-full sm:w-auto">Tampilkan</x-tombol>
-        @if ($aksiFilter !== '')
+        @if ($aksiFilter !== '' || $roleFilter !== '' || $cari !== '')
             <x-tombol jenis="teks" class="w-full sm:w-auto" :href="route('admin.audit-log.index')">Reset</x-tombol>
         @endif
     </form>
@@ -41,12 +54,13 @@
 
                         <p class="text-sm font-semibold text-teks leading-snug">{{ $log->ringkasan() }}</p>
 
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-teks-redup">
+                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-teks-redup">
                             <span>Oleh <strong class="text-teks font-medium">{{ $log->user?->name ?? 'Sistem' }}</strong></span>
+                            @if ($log->user?->role)
+                                <span class="px-2 py-0.5 rounded-full bg-kertas border border-garis text-[11px] font-semibold text-tinta">{{ $log->user->role->label() }}</span>
+                            @endif
                             <span>·</span>
                             <span class="tabular-nums">{{ $log->created_at?->format('d/m/Y H:i') }}</span>
-                            <span>·</span>
-                            <span>{{ $log->labelTarget() }}</span>
                         </div>
 
                         @if (! empty($detail))
@@ -111,8 +125,13 @@
                                     <p class="font-medium text-teks leading-snug">{{ $log->ringkasan() }}</p>
                                 </td>
                                 <td class="px-4 py-3.5 whitespace-nowrap">
-                                    <div class="font-medium text-teks">{{ $log->user?->name ?? 'Sistem' }}</div>
-                                    <div class="text-xs text-teks-redup">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-medium text-teks">{{ $log->user?->name ?? 'Sistem' }}</span>
+                                        @if ($log->user?->role)
+                                            <span class="px-2 py-0.5 rounded-full bg-kertas border border-garis text-[11px] font-semibold text-tinta">{{ $log->user->role->label() }}</span>
+                                        @endif
+                                    </div>
+                                    <div class="text-xs text-teks-redup mt-0.5">
                                         {{ $log->user?->username ?? '—' }}
                                         @if ($log->ip_address)
                                             · <span class="tabular-nums">{{ $log->ip_address }}</span>

@@ -28,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
             'bk.nilai',
             'siswa.nilai',
             'wali-kelas.nilai',
+            'shared.profil-siswa',
         ], function ($view): void {
             $view->with('pengaturanSekolah', PengaturanSekolah::ambil());
         });

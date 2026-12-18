@@ -5,12 +5,16 @@ namespace App\Http\Controllers\Siswa;
 use App\Enums\StatusLaporanNilai;
 use App\Http\Controllers\Controller;
 use App\Models\LaporanNilai;
+use App\Models\Mapel;
 use App\Models\Nilai;
+use App\Services\AuditLogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class LaporanNilaiController extends Controller
 {
+    public function __construct(private readonly AuditLogService $audit) {}
+
     public function store(Request $request): RedirectResponse
     {
         $siswa = $request->user()->siswa()->firstOrFail();
@@ -55,7 +59,7 @@ class LaporanNilaiController extends Controller
             ->select('nilais.*')
             ->first();
 
-        LaporanNilai::create([
+        $laporan = LaporanNilai::create([
             'siswa_id' => $siswa->id,
             'tahun_ajaran_id' => $nilaiTerbaru?->tahun_ajaran_id,
             'semester' => (int) $validated['semester'],
@@ -64,6 +68,15 @@ class LaporanNilaiController extends Controller
             'nilai_seharusnya' => isset($validated['nilai_seharusnya']) ? round((float) $validated['nilai_seharusnya'], 2) : null,
             'keterangan' => trim($validated['keterangan']),
             'status' => StatusLaporanNilai::Menunggu,
+        ]);
+
+        $namaMapel = Mapel::where('id', $laporan->mapel_id)->value('nama');
+        $this->audit->catat('lapor_nilai', $laporan, null, [
+            'nama' => $siswa->nama,
+            'nis' => $siswa->nis,
+            'semester' => $laporan->semester,
+            'mapel' => $namaMapel,
+            'nilai_seharusnya' => $laporan->nilai_seharusnya,
         ]);
 
         return back()->with('sukses', 'Laporan ketidaksesuaian nilai berhasil dikirim ke admin sekolah untuk diperiksa.');

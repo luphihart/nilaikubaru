@@ -7,6 +7,7 @@ use App\Models\Kelas;
 use App\Models\RankingSemester;
 use App\Models\RankingSnbp;
 use App\Models\RiwayatKelas;
+use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -18,6 +19,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class RankingController extends Controller
 {
+    public function __construct(private readonly AuditLogService $audit) {}
+
     public function index(Request $request): View
     {
         $kelasDiampu = $this->kelasDiampu($request);
@@ -152,6 +155,11 @@ class RankingController extends Controller
 
             $slug = Str::slug("peringkat_sem{$semester}_{$kelasTerpilih->nama}_{$kelasTerpilih->tahunAjaran->nama}", '_');
         }
+
+        $this->audit->catat('ekspor_excel', $kelasTerpilih, null, [
+            'jenis' => $modeRekap ? "Rekap peringkat 1–5 {$kelasTerpilih->nama}" : "Peringkat {$kelasTerpilih->nama} (Sem {$rawSem})",
+            'nama_file' => "{$slug}.xlsx",
+        ]);
 
         return response()->streamDownload(function () use ($spreadsheet) {
             (new Xlsx($spreadsheet))->save('php://output');

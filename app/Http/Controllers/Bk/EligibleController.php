@@ -7,6 +7,7 @@ use App\Models\Jurusan;
 use App\Models\SnbpKuota;
 use App\Models\SnbpSetting;
 use App\Models\TahunAjaran;
+use App\Services\AuditLogService;
 use App\Services\Snbp\EligibleExportService;
 use App\Services\Snbp\StatusEligibleService;
 use Illuminate\Http\Request;
@@ -19,6 +20,7 @@ class EligibleController extends Controller
     public function __construct(
         private readonly StatusEligibleService $statusService,
         private readonly EligibleExportService $exportService,
+        private readonly AuditLogService $audit,
     ) {}
 
     public function index(Request $request): View
@@ -71,6 +73,11 @@ class EligibleController extends Controller
         $jurusanId = $request->integer('jurusan_id') ?: null;
         $hasil = $this->exportService->buatExcel($setting, $jurusanId);
 
+        $this->audit->catat('ekspor_excel', $setting, null, [
+            'jenis' => 'Daftar eligible SNBP',
+            'nama_file' => $hasil['filename'],
+        ]);
+
         return response()->streamDownload(function () use ($hasil) {
             $writer = new Xlsx($hasil['spreadsheet']);
             $writer->save('php://output');
@@ -91,6 +98,11 @@ class EligibleController extends Controller
 
         $jurusanId = $request->integer('jurusan_id') ?: null;
         $hasil = $this->exportService->buatExcelPdss($setting, $jurusanId);
+
+        $this->audit->catat('ekspor_excel', $setting, null, [
+            'jenis' => 'Format PDSS SNBP',
+            'nama_file' => $hasil['filename'],
+        ]);
 
         return response()->streamDownload(function () use ($hasil) {
             $writer = new Xlsx($hasil['spreadsheet']);

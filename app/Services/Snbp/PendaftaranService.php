@@ -174,6 +174,14 @@ class PendaftaranService
 
         $this->statusService->sinkronkanPenanda($setting);
 
+        $this->audit->catat('daftar_snbp', $pendaftaran, null, [
+            'nama' => $siswa->nama,
+            'nis' => $siswa->nis,
+            'punya_prestasi' => $punyaPrestasi,
+            'prestasi_tingkat' => $prestasiTingkat?->label(),
+            'prestasi_nama' => $prestasiNama,
+        ]);
+
         return $pendaftaran->fresh();
     }
 
@@ -194,6 +202,11 @@ class PendaftaranService
 
         $pendaftaran->update([
             'dibatalkan_at' => now(),
+        ]);
+
+        $this->audit->catat('batal_snbp_siswa', $pendaftaran, null, [
+            'nama' => $siswa->nama,
+            'nis' => $siswa->nis,
         ]);
 
         // Cadangan otomatis naik dan penanda diperbarui (R-SNBP-22, R-SNBP-25)

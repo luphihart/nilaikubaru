@@ -217,9 +217,12 @@
                             <p class="text-sm font-medium text-teks leading-snug">
                                 {{ $log->ringkasan() }}
                             </p>
-                            <p class="text-xs text-teks-redup">
-                                Oleh <span class="font-medium text-teks">{{ $log->user?->name ?? 'Sistem' }}</span>
-                                · {{ $log->created_at?->format('d/m/Y H:i') }}
+                            <p class="text-xs text-teks-redup flex flex-wrap items-center gap-1.5">
+                                <span>Oleh <span class="font-medium text-teks">{{ $log->user?->name ?? 'Sistem' }}</span></span>
+                                @if ($log->user?->role)
+                                    <span class="px-1.5 py-0.5 rounded-full bg-kertas border border-garis text-[10px] font-semibold text-tinta">{{ $log->user->role->label() }}</span>
+                                @endif
+                                <span>· {{ $log->created_at?->format('d/m/Y H:i') }}</span>
                             </p>
                         </div>
                     @endforeach

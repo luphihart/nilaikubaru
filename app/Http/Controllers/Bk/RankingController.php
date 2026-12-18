@@ -9,6 +9,7 @@ use App\Models\RankingSemester;
 use App\Models\RankingSnbp;
 use App\Models\RiwayatKelas;
 use App\Models\TahunAjaran;
+use App\Services\AuditLogService;
 use App\Services\Ranking\RankingExportService;
 use App\Support\AkademikHelper;
 use Illuminate\Http\Request;
@@ -18,7 +19,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class RankingController extends Controller
 {
-    public function __construct(private readonly RankingExportService $exportService) {}
+    public function __construct(
+        private readonly RankingExportService $exportService,
+        private readonly AuditLogService $audit,
+    ) {}
 
     public function index(Request $request): View
     {
@@ -128,6 +132,11 @@ class RankingController extends Controller
                 $request->integer('kelas_id') ?: null,
             );
         }
+
+        $this->audit->catat('ekspor_excel', 'Ranking', null, [
+            'jenis' => $semesterInput === 'rekap' ? 'Rekap peringkat 1–5' : "Peringkat semester {$semesterInput}",
+            'nama_file' => $hasil['filename'],
+        ]);
 
         return response()->streamDownload(function () use ($hasil) {
             (new Xlsx($hasil['spreadsheet']))->save('php://output');

@@ -8,6 +8,7 @@ use App\Models\MapelKurikulum;
 use App\Models\Nilai;
 use App\Models\PengaturanSekolah;
 use App\Models\RiwayatKelas;
+use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -19,6 +20,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class NilaiController extends Controller
 {
+    public function __construct(private readonly AuditLogService $audit) {}
+
     public function index(Request $request): View
     {
         $kelasDiampu = Kelas::with(['jurusan', 'tahunAjaran'])
@@ -198,6 +201,11 @@ class NilaiController extends Controller
 
         $sheet->freezePane('D2');
         $slug = Str::slug("leger_nilai_{$kelasTerpilih->nama}_sem{$semester}_{$kelasTerpilih->tahunAjaran->nama}", '_');
+
+        $this->audit->catat('ekspor_excel', $kelasTerpilih, null, [
+            'jenis' => "Leger nilai {$kelasTerpilih->nama} (Sem {$semester})",
+            'nama_file' => "{$slug}.xlsx",
+        ]);
 
         return response()->streamDownload(function () use ($spreadsheet) {
             (new Xlsx($spreadsheet))->save('php://output');

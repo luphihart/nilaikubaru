@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\Role;
 use App\Models\Nilai;
 use App\Models\NilaiPkl;
+use App\Models\PengaturanSekolah;
 use App\Models\RankingSemester;
 use App\Models\RankingSnbp;
 use App\Models\RiwayatKelas;
@@ -143,6 +144,8 @@ class CariSiswaController extends Controller
             $pendaftaranSnbp = null;
         }
 
+        $pengaturanSekolah = PengaturanSekolah::ambil();
+
         return view('shared.profil-siswa', compact(
             'isAdmin',
             'siswa',
@@ -152,6 +155,7 @@ class CariSiswaController extends Controller
             'nilaiPerSemester',
             'nilaiPkl',
             'pendaftaranSnbp',
+            'pengaturanSekolah',
         ));
     }
 }

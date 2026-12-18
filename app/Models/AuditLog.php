@@ -63,6 +63,14 @@ class AuditLog extends Model
             'daftar_manual_snbp' => 'Tambah SNBP manual',
             'luluskan_kelas' => 'Luluskan kelas XII',
             'tangani_laporan_nilai' => 'Tangani laporan nilai',
+            'login' => 'Masuk sistem',
+            'logout' => 'Keluar sistem',
+            'ganti_password' => 'Ganti sandi',
+            'daftar_snbp' => 'Daftar SNBP',
+            'batal_snbp_siswa' => 'Batal SNBP',
+            'lapor_nilai' => 'Lapor nilai',
+            'unduh_transkrip' => 'Unduh transkrip',
+            'ekspor_excel' => 'Ekspor Excel',
             default => ucfirst(str_replace('_', ' ', $aksi)),
         };
     }
@@ -75,9 +83,10 @@ class AuditLog extends Model
     public function badgeAksi(): array
     {
         $kelas = match ($this->aksi) {
-            'create', 'aktifkan_modul', 'verifikasi_prestasi', 'daftar_manual_snbp', 'luluskan_kelas' => 'bg-sukses-lembut text-sukses border-sukses/25',
-            'delete', 'buka_kunci_semester', 'buka_kembali', 'finalisasi', 'batalkan_pendaftaran' => 'bg-bahaya-lembut text-bahaya border-bahaya/25',
-            'timpa_nilai', 'koreksi_nilai', 'kunci_semester', 'reset_password', 'nonaktifkan_modul', 'tutup_periode', 'tangani_laporan_nilai' => 'bg-peringatan-lembut text-peringatan border-peringatan/25',
+            'create', 'aktifkan_modul', 'verifikasi_prestasi', 'daftar_manual_snbp', 'luluskan_kelas', 'daftar_snbp', 'login' => 'bg-sukses-lembut text-sukses border-sukses/25',
+            'delete', 'buka_kunci_semester', 'buka_kembali', 'finalisasi', 'batalkan_pendaftaran', 'batal_snbp_siswa' => 'bg-bahaya-lembut text-bahaya border-bahaya/25',
+            'timpa_nilai', 'koreksi_nilai', 'kunci_semester', 'reset_password', 'nonaktifkan_modul', 'tutup_periode', 'tangani_laporan_nilai', 'lapor_nilai', 'ganti_password' => 'bg-peringatan-lembut text-peringatan border-peringatan/25',
+            'unduh_transkrip', 'ekspor_excel' => 'bg-info-lembut text-info border-info/25',
             default => 'bg-kertas text-tinta border-garis',
         };
 
@@ -174,6 +183,14 @@ class AuditLog extends Model
                 ? "Meluluskan {$baru['jumlah_lulus']} siswa kelas XII".(! empty($baru['cakupan']) ? " ({$baru['cakupan']})" : '')
                 : 'Meluluskan siswa kelas XII',
             'tangani_laporan_nilai' => 'Menangani laporan ketidaksesuaian nilai'.(! empty($baru['nama']) ? " dari {$baru['nama']}" : '').(! empty($baru['status']) ? " ({$baru['status']})" : ''),
+            'login' => 'Masuk ke aplikasi'.(! empty($baru['role']) ? " sebagai {$baru['role']}" : ''),
+            'logout' => 'Keluar dari aplikasi'.(! empty($baru['role']) ? " ({$baru['role']})" : ''),
+            'ganti_password' => 'Mengubah kata sandi akun sendiri',
+            'daftar_snbp' => 'Mendaftar eligible SNBP'.(! empty($baru['punya_prestasi']) ? ' (dengan pengajuan prestasi'.(! empty($baru['prestasi_tingkat']) ? " tingkat {$baru['prestasi_tingkat']}" : '').')' : ''),
+            'batal_snbp_siswa' => 'Membatalkan pendaftaran eligible SNBP secara mandiri',
+            'lapor_nilai' => 'Melaporkan ketidaksesuaian nilai'.(! empty($baru['mapel']) ? " {$baru['mapel']}" : '').(! empty($baru['semester']) ? " (Sem {$baru['semester']})" : ''),
+            'unduh_transkrip' => 'Mengunduh transkrip nilai PDF'.(! empty($baru['nama']) ? " milik {$baru['nama']}" : ''),
+            'ekspor_excel' => 'Mengekspor Excel'.(! empty($baru['jenis']) ? " ({$baru['jenis']})" : ''),
             default => trim(self::labelAksi($this->aksi)." {$this->labelTarget()}{$namaObjek}"),
         };
     }
