@@ -13,6 +13,7 @@ class SnbpSetting extends Model
     protected $fillable = [
         'tahun_ajaran_id',
         'is_aktif',
+        'tampilkan_pendaftar_siswa',
         'status',
         'tanggal_buka',
         'tanggal_tutup',
@@ -29,6 +30,7 @@ class SnbpSetting extends Model
     {
         return [
             'is_aktif' => 'boolean',
+            'tampilkan_pendaftar_siswa' => 'boolean',
             'status' => StatusSnbp::class,
             'tanggal_buka' => 'datetime',
             'tanggal_tutup' => 'datetime',

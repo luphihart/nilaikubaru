@@ -187,6 +187,16 @@ class SnbpController extends Controller
         return back()->with('sukses', $aktifkan ? 'Modul SNBP diaktifkan (visibilitas dibuka untuk siswa & BK).' : 'Modul SNBP dinonaktifkan (disembunyikan dari siswa & BK).');
     }
 
+    public function togglePendaftarSiswa(Request $request, SnbpSetting $setting): RedirectResponse
+    {
+        $tampilkan = $request->boolean('tampilkan');
+        $this->pengaturanService->ubahTampilkanPendaftarSiswa($setting, $tampilkan);
+
+        return back()->with('sukses', $tampilkan
+            ? 'Daftar pendaftar jurusan kini ditampilkan di halaman SNBP siswa (tanpa menampilkan nilai).'
+            : 'Daftar pendaftar jurusan disembunyikan dari halaman SNBP siswa.');
+    }
+
     public function bukaPeriode(SnbpSetting $setting): RedirectResponse
     {
         try {

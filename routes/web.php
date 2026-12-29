@@ -124,6 +124,7 @@ Route::middleware(['auth', 'user.active'])->group(function () {
             Route::get('snbp', [AdminSnbpController::class, 'index'])->name('snbp.index');
             Route::post('snbp/{setting}/jadwal', [AdminSnbpController::class, 'simpanJadwal'])->name('snbp.jadwal');
             Route::post('snbp/{setting}/toggle-aktif', [AdminSnbpController::class, 'toggleAktif'])->name('snbp.toggle-aktif');
+            Route::post('snbp/{setting}/toggle-pendaftar-siswa', [AdminSnbpController::class, 'togglePendaftarSiswa'])->name('snbp.toggle-pendaftar-siswa');
             Route::post('snbp/{setting}/buka', [AdminSnbpController::class, 'bukaPeriode'])->name('snbp.buka');
             Route::post('snbp/{setting}/tutup', [AdminSnbpController::class, 'tutupPeriode'])->name('snbp.tutup');
             Route::post('snbp/{setting}/buka-dari-tutup', [AdminSnbpController::class, 'bukaDariTutup'])->name('snbp.buka-dari-tutup');

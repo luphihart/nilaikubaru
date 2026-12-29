@@ -509,5 +509,57 @@
                 @endif
             </div>
         @endif
+
+        {{-- Daftar Pendaftar Jurusan (opsional sesuai sakelar admin, tanpa menampilkan nilai/skor/prestasi) --}}
+        @if ($setting->tampilkan_pendaftar_siswa)
+            <div class="mt-5 rounded-[20px] border border-garis bg-permukaan overflow-hidden">
+                <div class="px-5 py-4 border-b border-garis flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-judul text-base sm:text-lg font-semibold text-teks">
+                            Daftar pendaftar jurusan {{ $siswa->jurusan->kode }}
+                        </h2>
+                        <p class="text-xs text-teks-redup mt-0.5">
+                            Diurutkan sesuai peringkat skor eligible ({{ $setting->status->value === 'final' ? 'Hasil Final' : 'Dinamis' }}). Nilai rapor dan detail prestasi dirahasiakan.
+                        </p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-kertas border border-garis text-xs font-semibold text-tinta tabular-nums">
+                        {{ $daftarPendaftarPublik->count() }} pendaftar · Kuota {{ $kuotaJurusan }}
+                    </span>
+                </div>
+
+                @if ($daftarPendaftarPublik->isEmpty())
+                    <p class="p-6 text-sm text-teks-redup text-center">Belum ada siswa yang mendaftar di jurusan ini.</p>
+                @else
+                    <div class="divide-y divide-garis">
+                        @foreach ($daftarPendaftarPublik as $item)
+                            @if ($kuotaJurusan > 0 && $item['urutan'] === $kuotaJurusan + 1)
+                                <div class="bg-peringatan-lembut/60 px-4 py-2 text-xs font-semibold text-peringatan text-center">
+                                    ── Batas kuota ({{ $kuotaJurusan }} siswa) · Cadangan ──
+                                </div>
+                            @endif
+                            <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3 {{ $item['is_saya'] ? 'bg-kunyit-lembut/45' : '' }}">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="h-8 w-8 shrink-0 rounded-full inline-flex items-center justify-center font-judul text-xs font-bold tabular-nums {{ $item['status']->value === 'eligible' ? 'bg-sukses-lembut text-sukses' : 'bg-kertas border border-garis text-teks-redup' }}">
+                                        #{{ $item['urutan'] }}
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-semibold text-teks truncate">
+                                            {{ $item['nama'] }}
+                                            @if ($item['is_saya'])
+                                                <span class="ml-1 px-2 py-0.5 rounded-full bg-tinta text-white text-[10px] font-bold">Anda</span>
+                                            @endif
+                                        </p>
+                                        <p class="text-xs text-teks-redup">{{ $item['kelas_nama'] }}</p>
+                                    </div>
+                                </div>
+                                <div class="shrink-0">
+                                    <x-badge-status :status="$item['status']->value" :teks="$item['status']->label()" />
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        @endif
     @endif
 </x-layouts.siswa>

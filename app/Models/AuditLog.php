@@ -52,6 +52,7 @@ class AuditLog extends Model
             'reset_password' => 'Reset sandi',
             'aktifkan_modul' => 'Aktifkan modul SNBP',
             'nonaktifkan_modul' => 'Nonaktifkan modul SNBP',
+            'toggle_pendaftar_siswa' => 'Visibilitas pendaftar SNBP',
             'buka_periode' => 'Buka pendaftaran SNBP',
             'tutup_periode' => 'Tutup pendaftaran SNBP',
             'finalisasi' => 'Finalisasi SNBP',
@@ -171,6 +172,9 @@ class AuditLog extends Model
             'reset_password' => 'Mereset kata sandi akun'.(! empty($baru['username']) ? " ({$baru['username']})" : ''),
             'aktifkan_modul' => 'Mengaktifkan visibilitas Modul SNBP',
             'nonaktifkan_modul' => 'Menonaktifkan visibilitas Modul SNBP',
+            'toggle_pendaftar_siswa' => ! empty($baru['tampilkan_pendaftar_siswa'])
+                ? 'Menampilkan daftar pendaftar eligible di halaman siswa'
+                : 'Menyembunyikan daftar pendaftar eligible dari halaman siswa',
             'buka_periode' => 'Membuka pendaftaran periode SNBP',
             'tutup_periode' => 'Menutup periode pendaftaran SNBP',
             'finalisasi' => 'Memfinalisasi hasil pendaftaran SNBP',

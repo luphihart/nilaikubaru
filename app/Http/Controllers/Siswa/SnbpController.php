@@ -44,6 +44,7 @@ class SnbpController extends Controller
         $jumlahPendaftar = 0;
         $pendaftaran = null;
         $statusSaya = null;
+        $daftarPendaftarPublik = collect();
 
         if ($dibuka) {
             $diKelasXii = RiwayatKelas::where('siswa_id', $siswa->id)
@@ -70,6 +71,16 @@ class SnbpController extends Controller
                 if ($pendaftaran && $pendaftaran->dibatalkan_at === null) {
                     $statusSaya = $daftarJurusan->firstWhere('siswa_id', $siswa->id);
                 }
+
+                if ($setting->tampilkan_pendaftar_siswa) {
+                    $daftarPendaftarPublik = $daftarJurusan->map(fn (array $row) => [
+                        'urutan' => $row['urutan'],
+                        'nama' => $row['nama'],
+                        'kelas_nama' => $row['kelas_nama'],
+                        'status' => $row['status'],
+                        'is_saya' => $row['siswa_id'] === $siswa->id,
+                    ])->values();
+                }
             }
         }
 
@@ -85,6 +96,7 @@ class SnbpController extends Controller
             'jumlahPendaftar',
             'pendaftaran',
             'statusSaya',
+            'daftarPendaftarPublik',
             'tingkatPrestasiList',
         ));
     }

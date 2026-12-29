@@ -79,6 +79,9 @@
                             <span class="text-xs px-2.5 py-1 rounded-full bg-kertas border border-garis font-semibold text-teks">
                                 Tahap: {{ $setting->status->label() }}
                             </span>
+                            <span class="text-xs px-2.5 py-1 rounded-full border font-semibold {{ $setting->tampilkan_pendaftar_siswa ? 'bg-info-lembut text-info border-info/30' : 'bg-kertas text-teks-redup border-garis' }}">
+                                Daftar pendaftar di siswa: {{ $setting->tampilkan_pendaftar_siswa ? 'Tampil' : 'Tersembunyi' }}
+                            </span>
                             @if ($jumlahMenungguVerifikasi > 0)
                                 <x-badge-status status="peringatan" :teks="$jumlahMenungguVerifikasi.' prestasi menunggu'" />
                             @endif
@@ -96,6 +99,14 @@
                             <input type="hidden" name="aktifkan" value="{{ $setting->is_aktif ? 0 : 1 }}">
                             <x-tombol type="submit" :jenis="$setting->is_aktif ? 'sekunder' : 'utama'">
                                 {{ $setting->is_aktif ? 'Nonaktifkan modul' : 'Aktifkan modul' }}
+                            </x-tombol>
+                        </form>
+
+                        <form method="POST" action="{{ route('admin.snbp.toggle-pendaftar-siswa', $setting) }}">
+                            @csrf
+                            <input type="hidden" name="tampilkan" value="{{ $setting->tampilkan_pendaftar_siswa ? 0 : 1 }}">
+                            <x-tombol type="submit" jenis="sekunder" title="Atur apakah siswa dapat melihat siapa saja yang mendaftar di jurusannya (tanpa menampilkan nilai)">
+                                {{ $setting->tampilkan_pendaftar_siswa ? 'Sembunyikan pendaftar di siswa' : 'Tampilkan pendaftar ke siswa' }}
                             </x-tombol>
                         </form>
 

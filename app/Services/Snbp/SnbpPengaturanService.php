@@ -26,6 +26,7 @@ class SnbpPengaturanService
             ['tahun_ajaran_id' => $tahunAjaranId],
             [
                 'is_aktif' => false,
+                'tampilkan_pendaftar_siswa' => false,
                 'status' => StatusSnbp::Draft,
                 'poin_prestasi_kota' => 0.50,
                 'poin_prestasi_provinsi' => 1.00,
@@ -69,6 +70,17 @@ class SnbpPengaturanService
             $setting->update(['is_aktif' => false]);
             $this->audit->catat('nonaktifkan_modul', $setting, $lama, $setting->fresh()->toArray());
         }
+
+        return $setting->fresh();
+    }
+
+    public function ubahTampilkanPendaftarSiswa(SnbpSetting $setting, bool $tampilkan): SnbpSetting
+    {
+        $lama = ['tampilkan_pendaftar_siswa' => (bool) $setting->tampilkan_pendaftar_siswa];
+        $setting->update(['tampilkan_pendaftar_siswa' => $tampilkan]);
+        $this->audit->catat('toggle_pendaftar_siswa', $setting, $lama, [
+            'tampilkan_pendaftar_siswa' => $tampilkan,
+        ]);
 
         return $setting->fresh();
     }
