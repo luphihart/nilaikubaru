@@ -314,24 +314,9 @@
                 </div>
             </div>
 
-            {{-- Bagian Bawah: Rincian per Semester + Ringkasan Kuota --}}
-            <div class="p-4 sm:p-5 space-y-4">
-                <div>
-                    <p class="text-xs font-semibold text-teks-redup mb-2">Rincian rata-rata per semester</p>
-                    <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
-                        @for ($sem = 1; $sem <= 5; $sem++)
-                            @php $valSem = $rankingSnbp->{'rata_sem'.$sem}; @endphp
-                            <div class="rounded-[10px] border {{ $sem === 5 ? 'border-tinta/30 bg-tinta/[0.04]' : 'border-garis bg-kertas/60' }} px-1 py-2 text-center">
-                                <p class="text-[11px] font-medium text-teks-redup">Sem {{ $sem }}</p>
-                                <p class="mt-0.5 text-xs sm:text-sm font-bold text-teks tabular-nums">
-                                    {{ $valSem !== null ? number_format((float) $valSem, 2, ',', '.') : '—' }}
-                                </p>
-                            </div>
-                        @endfor
-                    </div>
-                </div>
-
-                <div class="pt-3 border-t border-garis grid grid-cols-3 gap-2 text-center">
+            {{-- Bagian Bawah: Ringkasan Kuota --}}
+            <div class="p-4 sm:p-5">
+                <div class="grid grid-cols-3 gap-2 text-center">
                     <div class="rounded-[10px] bg-kertas/70 px-2 py-2">
                         <p class="text-[11px] text-teks-redup">Kuota {{ $siswa->jurusan->kode }}</p>
                         <p class="mt-0.5 text-xs sm:text-sm font-bold text-teks tabular-nums">{{ $kuotaJurusan }} siswa</p>
