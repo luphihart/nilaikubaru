@@ -68,13 +68,14 @@
             }"
             @keydown.escape.window="previewBuka = false; modalManual = false"
         >
-            {{-- Ringkasan Tahap & Sakelar Utama --}}
-            <div class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 sm:p-5">
-                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            {{-- Ringkasan Visibilitas Modul & Tahap Periode Pendaftaran --}}
+            <div class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 sm:p-5 space-y-4">
+                {{-- Baris 1: Status & Alur + Sakelar Aktif/Nonaktif Modul --}}
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-garis">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-judul text-lg font-bold text-teks">Status modul</span>
-                            <x-badge-status :status="$setting->is_aktif ? 'sukses' : 'belum_dibuka'" :teks="$setting->is_aktif ? 'Aktif' : 'Nonaktif'" />
+                            <span class="font-judul text-lg font-bold text-teks">Modul SNBP</span>
+                            <x-badge-status :status="$setting->is_aktif ? 'sukses' : 'belum_dibuka'" :teks="$setting->is_aktif ? 'Modul Aktif' : 'Modul Nonaktif'" />
                             <span class="text-xs px-2.5 py-1 rounded-full bg-kertas border border-garis font-semibold text-teks">
                                 Tahap: {{ $setting->status->label() }}
                             </span>
@@ -82,57 +83,74 @@
                                 <x-badge-status status="peringatan" :teks="$jumlahMenungguVerifikasi.' prestasi menunggu'" />
                             @endif
                         </div>
-                        <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
-                            <span class="text-teks-redup mr-1">Alur:</span>
-                            @foreach ($tahapList as $k => $lbl)
-                                <span class="px-2 py-0.5 rounded-full {{ $setting->status->value === $k ? 'bg-tinta/10 text-tinta font-bold' : 'text-teks-redup' }}">{{ $lbl }}</span>
-                                @if (! $loop->last)
-                                    <svg class="h-3.5 w-3.5 text-teks-redup/60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 5.5L12 10l-4.5 4.5"/></svg>
-                                @endif
-                            @endforeach
-                        </div>
+                        <p class="mt-1 text-xs text-teks-redup">
+                            {{ $setting->is_aktif
+                                ? 'Modul tampil di halaman siswa kelas XII & Guru BK sesuai tahap periode.'
+                                : 'Modul disembunyikan sementara dari halaman siswa & Guru BK.' }}
+                        </p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
+                        <form method="POST" action="{{ route('admin.snbp.toggle-aktif', $setting) }}" data-konfirmasi="{{ $setting->is_aktif ? 'Nonaktifkan modul SNBP? Halaman SNBP akan disembunyikan sementara dari siswa dan BK.' : 'Aktifkan modul SNBP agar halaman SNBP tampil untuk siswa kelas XII dan BK (sesuai tahap periode)?' }}" data-konfirmasi-judul="{{ $setting->is_aktif ? 'Nonaktifkan modul SNBP' : 'Aktifkan modul SNBP' }}" data-konfirmasi-ya="{{ $setting->is_aktif ? 'Ya, nonaktifkan' : 'Ya, aktifkan' }}" data-konfirmasi-jenis="{{ $setting->is_aktif ? 'bahaya' : 'utama' }}">
+                            @csrf
+                            <input type="hidden" name="aktifkan" value="{{ $setting->is_aktif ? 0 : 1 }}">
+                            <x-tombol type="submit" :jenis="$setting->is_aktif ? 'sekunder' : 'utama'">
+                                {{ $setting->is_aktif ? 'Nonaktifkan modul' : 'Aktifkan modul' }}
+                            </x-tombol>
+                        </form>
+
                         @if (! $isFinal)
-                            <form method="POST" action="{{ route('admin.snbp.toggle-aktif', $setting) }}" data-konfirmasi="{{ $setting->is_aktif ? 'Nonaktifkan modul SNBP? Siswa dan BK tidak akan melihat data pendaftaran.' : 'Aktifkan modul SNBP sekarang agar siswa kelas XII dapat melihat halaman SNBP?' }}" data-konfirmasi-judul="{{ $setting->is_aktif ? 'Nonaktifkan modul SNBP' : 'Aktifkan modul SNBP' }}" data-konfirmasi-ya="{{ $setting->is_aktif ? 'Ya, nonaktifkan' : 'Ya, aktifkan' }}" data-konfirmasi-jenis="{{ $setting->is_aktif ? 'bahaya' : 'utama' }}">
-                                @csrf
-                                <input type="hidden" name="aktifkan" value="{{ $setting->is_aktif ? 0 : 1 }}">
-                                <x-tombol type="submit" :jenis="$setting->is_aktif ? 'sekunder' : 'utama'">
-                                    {{ $setting->is_aktif ? 'Nonaktifkan modul' : 'Aktifkan modul' }}
-                                </x-tombol>
-                            </form>
-
-                            @if ($setting->status->value === 'buka')
-                                <form method="POST" action="{{ route('admin.snbp.tutup', $setting) }}" data-konfirmasi="Tutup periode pendaftaran? Siswa tidak bisa mendaftar atau membatalkan lagi." data-konfirmasi-judul="Tutup periode pendaftaran" data-konfirmasi-ya="Ya, tutup periode" data-konfirmasi-jenis="bahaya">
-                                    @csrf
-                                    <x-tombol type="submit" jenis="sekunder">Tutup periode</x-tombol>
-                                </form>
-                            @elseif ($setting->status->value === 'tutup')
-                                <form method="POST" action="{{ route('admin.snbp.buka-dari-tutup', $setting) }}">
-                                    @csrf
-                                    <x-tombol type="submit" jenis="sekunder">Buka pendaftaran lagi</x-tombol>
-                                </form>
-                            @endif
-
-                            @if (in_array($setting->status->value, ['buka', 'tutup'], true))
-                                <form method="POST" action="{{ route('admin.snbp.finalisasi', $setting) }}" data-konfirmasi="Finalisasi SNBP sekarang? Snapshot status akan disimpan permanen dan nilai, kuota, poin prestasi, serta mapel prioritas akan terkunci." data-konfirmasi-judul="Finalisasi hasil SNBP" data-konfirmasi-ya="Ya, finalisasi" data-konfirmasi-jenis="bahaya">
-                                    @csrf
-                                    <x-tombol type="submit" jenis="bahaya">Finalisasi SNBP</x-tombol>
-                                </form>
-                            @endif
-
                             <form method="POST" action="{{ route('admin.snbp.hitung-ulang', $setting) }}">
                                 @csrf
                                 <x-tombol type="submit" jenis="teks">Hitung ulang ranking</x-tombol>
                             </form>
+                        @endif
+                    </div>
+                </div>
+
+                {{-- Baris 2: Kontrol Tahap Periode (Draft -> Dibuka -> Ditutup -> Final) --}}
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="text-teks-redup font-medium mr-1">Tahap pendaftaran:</span>
+                        @foreach ($tahapList as $k => $lbl)
+                            <span class="px-2.5 py-1 rounded-full {{ $setting->status->value === $k ? 'bg-tinta text-white font-semibold' : 'bg-kertas text-teks-redup' }}">{{ $lbl }}</span>
+                            @if (! $loop->last)
+                                <svg class="h-3.5 w-3.5 text-teks-redup/60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 5.5L12 10l-4.5 4.5"/></svg>
+                            @endif
+                        @endforeach
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        @if ($setting->status->value === 'draft')
+                            <form method="POST" action="{{ route('admin.snbp.buka', $setting) }}" data-konfirmasi="Buka periode pendaftaran SNBP sekarang? Pastikan tanggal buka, deadline tutup, dan kuota sudah diatur." data-konfirmasi-judul="Buka pendaftaran SNBP" data-konfirmasi-ya="Ya, buka pendaftaran" data-konfirmasi-jenis="utama">
+                                @csrf
+                                <x-tombol type="submit" jenis="utama">Buka pendaftaran</x-tombol>
+                            </form>
+                        @elseif ($setting->status->value === 'buka')
+                            <form method="POST" action="{{ route('admin.snbp.tutup', $setting) }}" data-konfirmasi="Tutup periode pendaftaran? Siswa tidak bisa mendaftar atau membatalkan lagi." data-konfirmasi-judul="Tutup pendaftaran SNBP" data-konfirmasi-ya="Ya, tutup pendaftaran" data-konfirmasi-jenis="bahaya">
+                                @csrf
+                                <x-tombol type="submit" jenis="sekunder">Tutup pendaftaran</x-tombol>
+                            </form>
+                            <form method="POST" action="{{ route('admin.snbp.finalisasi', $setting) }}" data-konfirmasi="Finalisasi SNBP sekarang? Snapshot status akan disimpan permanen dan nilai, kuota, poin prestasi, serta mapel prioritas akan terkunci." data-konfirmasi-judul="Finalisasi hasil SNBP" data-konfirmasi-ya="Ya, finalisasi" data-konfirmasi-jenis="bahaya">
+                                @csrf
+                                <x-tombol type="submit" jenis="bahaya">Finalisasi SNBP</x-tombol>
+                            </form>
+                        @elseif ($setting->status->value === 'tutup')
+                            <form method="POST" action="{{ route('admin.snbp.buka-dari-tutup', $setting) }}">
+                                @csrf
+                                <x-tombol type="submit" jenis="sekunder">Buka kembali pendaftaran</x-tombol>
+                            </form>
+                            <form method="POST" action="{{ route('admin.snbp.finalisasi', $setting) }}" data-konfirmasi="Finalisasi SNBP sekarang? Snapshot status akan disimpan permanen dan nilai, kuota, poin prestasi, serta mapel prioritas akan terkunci." data-konfirmasi-judul="Finalisasi hasil SNBP" data-konfirmasi-ya="Ya, finalisasi" data-konfirmasi-jenis="bahaya">
+                                @csrf
+                                <x-tombol type="submit" jenis="bahaya">Finalisasi SNBP</x-tombol>
+                            </form>
                         @else
-                            <div x-data="{ buka: false }" class="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
-                                <x-tombol jenis="sekunder" class="w-full sm:w-auto" @click="buka = !buka">Buka kembali periode final</x-tombol>
-                                <form x-show="buka" x-cloak method="POST" action="{{ route('admin.snbp.buka-kembali', $setting) }}" class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                            <div x-data="{ bukaBatal: false }" class="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
+                                <x-tombol type="button" jenis="sekunder" class="w-full sm:w-auto" @click="bukaBatal = !bukaBatal">Batalkan finalisasi</x-tombol>
+                                <form x-show="bukaBatal" x-cloak method="POST" action="{{ route('admin.snbp.buka-kembali', $setting) }}" class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                                     @csrf
-                                    <input type="text" name="alasan" required placeholder="Alasan tertulis (wajib dicatat di log)" class="w-full sm:min-w-[240px] min-h-[44px] rounded-[10px] border border-garis px-3 text-base sm:text-sm">
-                                    <x-tombol type="submit" jenis="bahaya" class="w-full sm:w-auto">Konfirmasi buka kembali</x-tombol>
+                                    <input type="text" name="alasan" required placeholder="Alasan pembatalan finalisasi (wajib dicatat di log)" class="w-full sm:min-w-[260px] min-h-[44px] rounded-[10px] border border-garis px-3 text-base sm:text-sm">
+                                    <x-tombol type="submit" jenis="bahaya" class="w-full sm:w-auto">Konfirmasi batalkan finalisasi</x-tombol>
                                 </form>
                             </div>
                         @endif

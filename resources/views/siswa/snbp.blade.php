@@ -10,6 +10,8 @@
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-tinta text-white shrink-0">
                     Hasil Final
                 </span>
+            @elseif ($setting->isMenungguWaktuBuka())
+                <x-badge-status status="info" teks="Segera dibuka" class="shrink-0" />
             @elseif ($setting->isBisaDaftar())
                 <x-badge-status status="sukses" teks="Pendaftaran dibuka" class="shrink-0" />
             @else
@@ -67,6 +69,86 @@
                     class="mt-2 text-xs sm:text-sm leading-relaxed text-teks/90"
                     :class="!buka ? 'line-clamp-3' : ''"
                 >{!! nl2br(e($setting->catatan)) !!}</div>
+            </div>
+        @endif
+
+        {{-- Hitung Mundur Pembukaan Pendaftaran SNBP --}}
+        @if ($setting->isMenungguWaktuBuka())
+            <div
+                class="mb-5 rounded-[20px] border border-info/35 bg-info-lembut/60 p-5 sm:p-6"
+                x-data="{
+                    targetMs: {{ $setting->tanggal_buka->timestamp * 1000 }},
+                    offsetMs: {{ now()->timestamp * 1000 }} - Date.now(),
+                    hari: '00',
+                    jam: '00',
+                    menit: '00',
+                    detik: '00',
+                    selesai: false,
+                    timer: null,
+                    hitung() {
+                        const sisa = this.targetMs - (Date.now() + this.offsetMs);
+                        if (sisa <= 0) {
+                            this.hari = '00';
+                            this.jam = '00';
+                            this.menit = '00';
+                            this.detik = '00';
+                            this.selesai = true;
+                            if (this.timer) clearInterval(this.timer);
+                            return;
+                        }
+                        const totalDetik = Math.floor(sisa / 1000);
+                        const d = Math.floor(totalDetik / 86400);
+                        const h = Math.floor((totalDetik % 86400) / 3600);
+                        const m = Math.floor((totalDetik % 3600) / 60);
+                        const s = totalDetik % 60;
+                        this.hari = String(d).padStart(2, '0');
+                        this.jam = String(h).padStart(2, '0');
+                        this.menit = String(m).padStart(2, '0');
+                        this.detik = String(s).padStart(2, '0');
+                    },
+                    init() {
+                        this.hitung();
+                        this.timer = setInterval(() => this.hitung(), 1000);
+                    }
+                }"
+            >
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <p class="text-xs font-semibold text-info">Hitung mundur pembukaan pendaftaran</p>
+                        <h2 class="font-judul text-base sm:text-lg font-bold text-teks">
+                            Dibuka pada {{ $setting->tanggal_buka->format('d/m/Y H:i') }} WIB
+                        </h2>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-permukaan border border-info/25 text-[11px] font-semibold text-info">
+                        Belum dimulai
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                    <div class="rounded-[10px] bg-permukaan border border-garis px-2 py-3 text-center">
+                        <div class="font-judul text-2xl sm:text-3xl font-bold text-tinta tabular-nums" x-text="hari">00</div>
+                        <div class="text-[11px] font-medium text-teks-redup mt-0.5">Hari</div>
+                    </div>
+                    <div class="rounded-[10px] bg-permukaan border border-garis px-2 py-3 text-center">
+                        <div class="font-judul text-2xl sm:text-3xl font-bold text-tinta tabular-nums" x-text="jam">00</div>
+                        <div class="text-[11px] font-medium text-teks-redup mt-0.5">Jam</div>
+                    </div>
+                    <div class="rounded-[10px] bg-permukaan border border-garis px-2 py-3 text-center">
+                        <div class="font-judul text-2xl sm:text-3xl font-bold text-tinta tabular-nums" x-text="menit">00</div>
+                        <div class="text-[11px] font-medium text-teks-redup mt-0.5">Menit</div>
+                    </div>
+                    <div class="rounded-[10px] bg-permukaan border border-garis px-2 py-3 text-center">
+                        <div class="font-judul text-2xl sm:text-3xl font-bold text-tinta tabular-nums" x-text="detik">00</div>
+                        <div class="text-[11px] font-medium text-teks-redup mt-0.5">Detik</div>
+                    </div>
+                </div>
+
+                <div x-show="selesai" x-cloak class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[10px] bg-sukses-lembut border border-sukses/30 px-3.5 py-2.5 text-xs font-semibold text-sukses">
+                    <span>Waktu pendaftaran sudah dibuka!</span>
+                    <button type="button" onclick="window.location.reload()" class="px-3 py-1.5 rounded-[10px] bg-sukses text-white font-semibold hover:bg-sukses/90 cursor-pointer">
+                        Muat ulang halaman
+                    </button>
+                </div>
             </div>
         @endif
 
@@ -430,8 +512,14 @@
                         </div>
                     </form>
                 @else
-                    <div class="rounded-[12px] bg-kertas px-4 py-3 text-xs text-teks-redup font-medium">
-                        {{ $setting->tanggal_tutup && now()->gt($setting->tanggal_tutup) ? 'Batas waktu pendaftaran telah berakhir.' : 'Pendaftaran sudah ditutup.' }}
+                    <div class="rounded-[10px] bg-kertas px-4 py-3 text-xs text-teks-redup font-medium">
+                        @if ($setting->isMenungguWaktuBuka())
+                            Pendaftaran belum dimulai. Formulir pendaftaran akan aktif pada {{ $setting->tanggal_buka->format('d/m/Y H:i') }} WIB.
+                        @elseif ($setting->tanggal_tutup && now()->gt($setting->tanggal_tutup))
+                            Batas waktu pendaftaran telah berakhir.
+                        @else
+                            Pendaftaran sudah ditutup.
+                        @endif
                     </div>
                 @endif
             </div>

@@ -55,38 +55,45 @@ class SnbpPengaturanService
 
     public function ubahAktif(SnbpSetting $setting, bool $aktifkan): SnbpSetting
     {
-        if ($setting->status === StatusSnbp::Final && ! $aktifkan) {
-            throw new DomainException('Periode SNBP sudah final. Buka kembali periode terlebih dahulu bila perlu menonaktifkan.');
-        }
-
         $lama = $setting->toArray();
 
         if ($aktifkan) {
-            if (! $setting->tanggal_tutup) {
-                throw new DomainException('Atur deadline waktu pendaftaran (tanggal tutup) terlebih dahulu sebelum mengaktifkan modul SNBP.');
-            }
+            $setting->update(['is_aktif' => true]);
 
-            if (in_array($setting->status, [StatusSnbp::Draft, StatusSnbp::Buka], true) && $setting->tanggal_tutup->isPast()) {
-                throw new DomainException('Deadline pendaftaran (tanggal tutup) sudah terlewat. Perbarui tanggal tutup terlebih dahulu sebelum mengaktifkan modul SNBP.');
-            }
-
-            // Mengaktifkan periode yang masih draft sekaligus mengubah status menjadi buka (R-SNBP-10a)
-            $statusBaru = $setting->status === StatusSnbp::Draft ? StatusSnbp::Buka : $setting->status;
-
-            $setting->update([
-                'is_aktif' => true,
-                'status' => $statusBaru,
-            ]);
-
-            // Pastikan ranking SNBP sudah terhitung saat modul dibuka
+            // Pastikan ranking SNBP sudah terhitung saat modul diaktifkan
             $this->rankingSnbpService->hitungUlang($setting->tahun_ajaran_id);
-            $this->statusService->sinkronkanPenanda($setting);
+            $this->statusService->sinkronkanPenanda($setting->fresh());
 
             $this->audit->catat('aktifkan_modul', $setting, $lama, $setting->fresh()->toArray());
         } else {
             $setting->update(['is_aktif' => false]);
             $this->audit->catat('nonaktifkan_modul', $setting, $lama, $setting->fresh()->toArray());
         }
+
+        return $setting->fresh();
+    }
+
+    public function bukaPeriode(SnbpSetting $setting): SnbpSetting
+    {
+        if ($setting->status !== StatusSnbp::Draft) {
+            throw new DomainException('Hanya periode berstatus Draft yang dapat dibuka dari awal.');
+        }
+
+        if (! $setting->tanggal_tutup) {
+            throw new DomainException('Atur deadline pendaftaran (tanggal tutup) terlebih dahulu sebelum membuka pendaftaran SNBP.');
+        }
+
+        if ($setting->tanggal_tutup->isPast()) {
+            throw new DomainException('Deadline pendaftaran (tanggal tutup) sudah terlewat. Perbarui tanggal tutup terlebih dahulu sebelum membuka pendaftaran.');
+        }
+
+        $lama = $setting->toArray();
+        $setting->update(['status' => StatusSnbp::Buka]);
+
+        $this->rankingSnbpService->hitungUlang($setting->tahun_ajaran_id);
+        $this->statusService->sinkronkanPenanda($setting->fresh());
+
+        $this->audit->catat('buka_periode', $setting, $lama, $setting->fresh()->toArray());
 
         return $setting->fresh();
     }
@@ -110,9 +117,13 @@ class SnbpPengaturanService
             throw new DomainException('Periode tidak berstatus Tutup.');
         }
 
+        if (! $setting->tanggal_tutup || $setting->tanggal_tutup->isPast()) {
+            throw new DomainException('Deadline pendaftaran (tanggal tutup) sudah terlewat. Perbarui tanggal tutup terlebih dahulu sebelum membuka kembali pendaftaran.');
+        }
+
         $lama = $setting->toArray();
-        $setting->update(['status' => StatusSnbp::Buka, 'is_aktif' => true]);
-        $this->audit->catat('aktifkan_modul', $setting, $lama, $setting->fresh()->toArray());
+        $setting->update(['status' => StatusSnbp::Buka]);
+        $this->audit->catat('buka_periode', $setting, $lama, $setting->fresh()->toArray());
 
         return $setting->fresh();
     }

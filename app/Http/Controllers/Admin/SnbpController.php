@@ -184,7 +184,18 @@ class SnbpController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return back()->with('sukses', $aktifkan ? 'Modul SNBP berhasil diaktifkan.' : 'Modul SNBP dinonaktifkan.');
+        return back()->with('sukses', $aktifkan ? 'Modul SNBP diaktifkan (visibilitas dibuka untuk siswa & BK).' : 'Modul SNBP dinonaktifkan (disembunyikan dari siswa & BK).');
+    }
+
+    public function bukaPeriode(SnbpSetting $setting): RedirectResponse
+    {
+        try {
+            $this->pengaturanService->bukaPeriode($setting);
+        } catch (DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('sukses', 'Periode pendaftaran SNBP berhasil dibuka.');
     }
 
     public function tutupPeriode(SnbpSetting $setting): RedirectResponse
@@ -309,7 +320,7 @@ class SnbpController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return back()->with('sukses', 'Periode final dibuka kembali ke status Tutup (tercatat di audit log).');
+        return back()->with('sukses', 'Finalisasi SNBP berhasil dibatalkan. Status kembali ke Ditutup dan tercatat di audit log.');
     }
 
     public function batalkanPendaftaran(Request $request, SnbpPendaftaran $pendaftaran): RedirectResponse

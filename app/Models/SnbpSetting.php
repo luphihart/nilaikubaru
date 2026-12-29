@@ -70,6 +70,14 @@ class SnbpSetting extends Model
         return $this->is_aktif && $this->status !== StatusSnbp::Draft;
     }
 
+    public function isMenungguWaktuBuka(): bool
+    {
+        return $this->is_aktif
+            && $this->status === StatusSnbp::Buka
+            && $this->tanggal_buka !== null
+            && now()->lt($this->tanggal_buka);
+    }
+
     public function isBisaDaftar(): bool
     {
         if (! $this->is_aktif || $this->status !== StatusSnbp::Buka) {

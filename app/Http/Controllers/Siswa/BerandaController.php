@@ -60,6 +60,18 @@ class BerandaController extends Controller
             }
         }
 
+        $motivasiGenZList = [
+            'Gas terus! Nilai rapi hari ini = masa depan anti-wacana besok.',
+            'Pelan-pelan asal konsisten, effort-mu hari ini bakal kerasa banget nanti.',
+            'No pressure, just progress. Lebih baik dari kemarin aja udah keren banget!',
+            'Lagi capek? Istirahat bentar boleh, tapi jangan lupa lanjut lagi. You got this!',
+            'Valid banget kalau lagi berjuang. Tetap fokus, hasil nggak bakal nge-ghosting usaha.',
+            'Lowkey capek tapi tetap jalan? Itu definisi mental juara. Gaspol!',
+            'Stay humble, keep grinding. Konsistensi kecil hari ini bikin kamu beda nanti.',
+            'Jangan bandingin chapter 1-mu sama chapter 10 orang lain. Fokus ke progresmu!',
+        ];
+        $motivasiGenZ = $motivasiGenZList[array_rand($motivasiGenZList)];
+
         return view('siswa.beranda', compact(
             'siswa',
             'kelasAktif',
@@ -68,6 +80,7 @@ class BerandaController extends Controller
             'selisihJurusan',
             'snbpDibuka',
             'snbpSetting',
+            'motivasiGenZ',
         ));
     }
 }

@@ -24,14 +24,15 @@
             </div>
         </div>
 
-        @if ($rankingTerakhir && $rankingTerakhir->rata_rata !== null)
-            <div class="w-full sm:w-auto flex items-center justify-between sm:block rounded-[10px] bg-white/10 px-4 py-2.5 sm:text-right shrink-0">
-                <p class="text-xs font-medium text-white/80">Rata-rata Sem {{ $rankingTerakhir->semester }}</p>
-                <p class="font-judul text-2xl font-bold text-white tabular-nums">
-                    {{ number_format((float) $rankingTerakhir->rata_rata, 2, ',', '.') }}
-                </p>
-            </div>
-        @endif
+        <div class="w-full sm:w-auto sm:max-w-xs rounded-[10px] bg-white/10 border border-white/15 px-4 py-3 shrink-0">
+            <p class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-kunyit-lembut">
+                <svg class="h-3.5 w-3.5 text-kunyit shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.983 1.907a.75.75 0 00-1.292-.657l-8.5 9.5A.75.75 0 002.75 12h6.572l-1.305 6.093a.75.75 0 001.292.657l8.5-9.5A.75.75 0 0017.25 8h-6.572l1.305-6.093z"/></svg>
+                <span>Vibes hari ini</span>
+            </p>
+            <p class="mt-1 text-xs sm:text-sm font-medium text-white leading-relaxed">
+                "{{ $motivasiGenZ }}"
+            </p>
+        </div>
     </div>
 
     {{-- Kartu Posisi Utama --}}
@@ -81,20 +82,24 @@
 
     {{-- Kartu Status SNBP (bisa diklik langsung ke halaman SNBP) --}}
     @php
-        $snbpStatusVal = $snbpDibuka ? ($snbpSetting?->status?->value ?? 'buka') : 'draft';
+        $menungguWaktuBuka = $snbpDibuka && $snbpSetting?->isMenungguWaktuBuka();
+        $snbpStatusVal = $snbpDibuka ? ($menungguWaktuBuka ? 'segera' : ($snbpSetting?->status?->value ?? 'buka')) : 'draft';
         $snbpBadgeStatus = match ($snbpStatusVal) {
+            'segera' => 'info',
             'buka' => 'sukses',
             'tutup' => 'peringatan',
             'final' => 'aktif',
             default => 'belum_dibuka',
         };
         $snbpBadgeTeks = match ($snbpStatusVal) {
+            'segera' => 'Segera dibuka',
             'buka' => 'Dibuka',
             'tutup' => 'Ditutup',
             'final' => 'Final',
             default => 'Belum dibuka',
         };
         $snbpKet = match ($snbpStatusVal) {
+            'segera' => 'Pendaftaran dibuka pada '.$snbpSetting->tanggal_buka->format('d/m/Y H:i').' WIB. Buka halaman SNBP untuk melihat hitung mundur.',
             'buka' => 'Pendaftaran sedang dibuka. Buka halaman SNBP untuk melihat posisi dan mendaftar.',
             'tutup' => 'Pendaftaran sudah ditutup. Buka halaman SNBP untuk memantau status Anda.',
             'final' => 'Hasil eligible SNBP sudah final. Buka halaman SNBP untuk melihat status resmi.',
