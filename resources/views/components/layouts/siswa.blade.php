@@ -22,19 +22,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-kertas text-teks antialiased pb-24 lg:pb-10">
+<body class="min-h-screen bg-kertas text-teks antialiased pb-24 lg:pb-8">
     <header class="sticky top-0 z-30 bg-tinta/95 backdrop-blur-md text-white shadow-sm">
         <div class="max-w-[960px] mx-auto px-4 h-14 sm:h-15 flex items-center justify-between gap-2 sm:gap-4">
             <div class="flex items-center gap-6 min-w-0">
                 <a href="{{ route('siswa.beranda') }}" class="flex items-center gap-2 shrink-0">
-                    <span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-kunyit text-teks font-judul font-bold text-sm shrink-0">N</span>
+                    <span class="flex h-8 w-8 items-center justify-center rounded-[8px] bg-kunyit text-teks font-judul font-bold text-sm shrink-0">N</span>
                     <span class="font-judul font-bold text-sm sm:text-base whitespace-nowrap">Nilaiku</span>
-                    <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/85 font-medium tabular-nums">v{{ config('app.version') }}</span>
+                    <span class="text-xs px-2 py-1 rounded-full bg-white/15 text-white/85 font-medium tabular-nums">v{{ config('app.version') }}</span>
                 </a>
                 <nav class="hidden lg:flex items-center gap-1 text-sm">
                     @foreach ($tabs as $tab)
                         @php $aktif = request()->routeIs($tab['pola']); @endphp
-                        <a href="{{ route($tab['route']) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] transition {{ $aktif ? 'bg-white/20 font-semibold text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <a href="{{ route($tab['route']) }}" class="inline-flex items-center gap-2 px-3 py-2 rounded-[8px] transition {{ $aktif ? 'bg-white/20 font-semibold text-white' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                             <svg class="h-4 w-4 {{ $aktif ? 'text-kunyit' : '' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $tab['ikon'] }}"/></svg>
                             <span>{{ $tab['teks'] }}</span>
                         </a>
@@ -42,10 +42,10 @@
                 </nav>
             </div>
             <div class="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm shrink-0 whitespace-nowrap">
-                <a href="{{ route('password.ganti') }}" class="min-h-[44px] inline-flex items-center text-white/85 hover:text-white">Kata sandi</a>
+                <a href="{{ route('password.ganti') }}" class="min-h-10 inline-flex items-center text-white/85 hover:text-white">Kata sandi</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="min-h-[44px] inline-flex items-center text-white/85 hover:text-white cursor-pointer">Keluar</button>
+                    <button type="submit" class="min-h-10 inline-flex items-center text-white/85 hover:text-white cursor-pointer">Keluar</button>
                 </form>
             </div>
         </div>
@@ -61,8 +61,8 @@
         <div class="grid grid-cols-4 h-16 max-w-[540px] mx-auto px-1">
             @foreach ($tabs as $tab)
                 @php $aktif = request()->routeIs($tab['pola']); @endphp
-                <a href="{{ route($tab['route']) }}" class="flex flex-col items-center justify-center gap-0.5 text-[11px] sm:text-xs transition {{ $aktif ? 'text-tinta font-bold' : 'text-teks-redup font-medium' }}">
-                    <span class="flex items-center justify-center px-3.5 py-1 rounded-full transition-colors {{ $aktif ? 'bg-tinta/10 text-tinta' : '' }}">
+                <a href="{{ route($tab['route']) }}" class="flex flex-col items-center justify-center gap-1 text-xs sm:text-xs transition {{ $aktif ? 'text-tinta font-bold' : 'text-teks-redup font-medium' }}">
+                    <span class="flex items-center justify-center px-4 py-1 rounded-full transition-colors {{ $aktif ? 'bg-tinta/10 text-tinta' : '' }}">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ $aktif ? '2.2' : '1.7' }}" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="{{ $tab['ikon'] }}"/>
                         </svg>

@@ -31,11 +31,11 @@
                                     <form x-show="edit" x-cloak method="POST" action="{{ route('admin.tahun-ajaran.update', $ta) }}" class="flex flex-wrap items-center gap-2">
                                         @csrf
                                         @method('PUT')
-                                        <input type="text" name="nama" value="{{ $ta->nama }}" required class="w-28 min-h-[40px] rounded-[10px] border border-garis px-2.5 text-sm">
-                                        <input type="number" name="tahun_mulai" value="{{ $ta->tahun_mulai }}" required min="2000" max="2100" class="w-24 min-h-[40px] rounded-[10px] border border-garis px-2.5 text-sm">
+                                        <input type="text" name="nama" value="{{ $ta->nama }}" required class="w-28 min-h-10 rounded-[8px] border border-garis px-3 text-sm">
+                                        <input type="number" name="tahun_mulai" value="{{ $ta->tahun_mulai }}" required min="2000" max="2100" class="w-24 min-h-10 rounded-[8px] border border-garis px-3 text-sm">
                                         <input type="hidden" name="is_aktif" value="{{ $ta->is_aktif ? 1 : 0 }}">
-                                        <button type="submit" class="min-h-[40px] px-3 rounded-[10px] bg-tinta text-white text-xs font-medium cursor-pointer">Simpan</button>
-                                        <button type="button" @click="edit = false" class="min-h-[40px] px-2.5 rounded-[10px] text-xs text-teks-redup hover:bg-kertas cursor-pointer">Batal</button>
+                                        <button type="submit" class="min-h-10 px-3 rounded-[8px] bg-tinta text-white text-xs font-medium cursor-pointer">Simpan</button>
+                                        <button type="button" @click="edit = false" class="min-h-10 px-3 rounded-[8px] text-xs text-teks-redup hover:bg-kertas cursor-pointer">Batal</button>
                                     </form>
                                 </td>
                                 <td class="px-4 py-3 text-right tabular-nums">{{ $ta->tahun_mulai }}</td>
@@ -64,10 +64,10 @@
         {{-- Modal Tambah Tahun Ajaran --}}
         <div x-show="modalTambah" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-tambah-ta">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalTambah = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl">
                 <div class="flex items-center justify-between mb-4">
                     <h2 id="judul-tambah-ta" class="font-judul text-lg font-semibold text-teks">Tambah tahun ajaran</h2>
-                    <button type="button" @click="modalTambah = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalTambah = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>
@@ -75,12 +75,12 @@
                     @csrf
                     <div>
                         <label for="nama" class="block text-sm font-medium text-teks mb-1">Nama tahun ajaran</label>
-                        <input id="nama" name="nama" type="text" value="{{ old('nama') }}" required placeholder="2026/2027" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="nama" name="nama" type="text" value="{{ old('nama') }}" required placeholder="2026/2027" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('nama') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="tahun_mulai" class="block text-sm font-medium text-teks mb-1">Tahun mulai</label>
-                        <input id="tahun_mulai" name="tahun_mulai" type="number" inputmode="numeric" value="{{ old('tahun_mulai', date('Y')) }}" required min="2000" max="2100" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="tahun_mulai" name="tahun_mulai" type="number" inputmode="numeric" value="{{ old('tahun_mulai', date('Y')) }}" required min="2000" max="2100" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('tahun_mulai') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <label class="flex items-center gap-2 text-sm text-teks cursor-pointer">

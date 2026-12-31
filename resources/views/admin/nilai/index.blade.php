@@ -8,10 +8,10 @@
     </div>
 
     {{-- Filter --}}
-    <form method="GET" action="{{ route('admin.nilai.index') }}" class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-3">
+    <form method="GET" action="{{ route('admin.nilai.index') }}" class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-3">
         <div class="w-full lg:w-44">
             <label for="filter_ta" class="block text-xs font-medium text-teks-redup mb-1">Tahun ajaran</label>
-            <select id="filter_ta" name="tahun_ajaran_id" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+            <select id="filter_ta" name="tahun_ajaran_id" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                 @foreach ($tahunAjarans as $t)
                     <option value="{{ $t->id }}" @selected($taTerpilih == $t->id)>{{ $t->nama }}</option>
                 @endforeach
@@ -19,7 +19,7 @@
         </div>
         <div class="w-full lg:w-48">
             <label for="filter_sem" class="block text-xs font-medium text-teks-redup mb-1">Semester</label>
-            <select id="filter_sem" name="semester" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+            <select id="filter_sem" name="semester" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                 @for ($s = 1; $s <= 5; $s++)
                     <option value="{{ $s }}" @selected($semester === $s)>Semester {{ $s }}</option>
                 @endfor
@@ -27,7 +27,7 @@
         </div>
         <div class="w-full sm:col-span-2 lg:flex-1 lg:min-w-[180px]">
             <label for="filter_kelas" class="block text-xs font-medium text-teks-redup mb-1">Kelas</label>
-            <select id="filter_kelas" name="kelas_id" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+            <select id="filter_kelas" name="kelas_id" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                 @forelse ($kelasList as $k)
                     <option value="{{ $k->id }}" @selected($kelasTerpilih?->id === $k->id)>{{ $k->nama }}</option>
                 @empty
@@ -41,9 +41,9 @@
     {{-- Panel Status & Tombol Kunci Semester (R-IMP-16) --}}
     @if ($taTerpilih)
         @php $terkunci = $kunciSemester?->is_terkunci ?? false; @endphp
-        <div class="mb-6 rounded-[16px] border {{ $terkunci ? 'border-peringatan/40 bg-peringatan-lembut' : 'border-garis bg-permukaan' }} p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4" x-data="{ bukaModal: false }">
+        <div class="mb-6 rounded-[16px] border {{ $terkunci ? 'border-peringatan/40 bg-peringatan-lembut' : 'border-garis bg-permukaan' }} p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4" x-data="{ bukaModal: false }">
             <div>
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-3">
                     <span class="font-judul font-semibold text-teks">Status Semester {{ $semester }}:</span>
                     <x-badge-status :status="$terkunci ? 'peringatan' : 'sukses'" :teks="$terkunci ? 'Terkunci' : 'Terbuka'" />
                 </div>
@@ -70,7 +70,7 @@
                         @csrf
                         <input type="hidden" name="tahun_ajaran_id" value="{{ $taTerpilih }}">
                         <input type="hidden" name="semester" value="{{ $semester }}">
-                        <input type="text" name="alasan" required placeholder="Alasan membuka kunci (wajib)" class="w-full sm:flex-1 sm:min-w-[220px] min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                        <input type="text" name="alasan" required placeholder="Alasan membuka kunci (wajib)" class="w-full sm:flex-1 sm:min-w-[220px] min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                         <x-tombol type="submit" jenis="bahaya" class="w-full sm:w-auto">Konfirmasi buka</x-tombol>
                     </form>
                 </div>
@@ -143,17 +143,17 @@
                                                 {{ number_format((float) $sel->nilai, 2, ',', '.') }}
                                             </button>
                                             @if ($bawahKktp)
-                                                <span class="block text-[11px] font-semibold text-bahaya">&lt; KKTP</span>
+                                                <span class="block text-xs font-semibold text-bahaya">&lt; KKTP</span>
                                             @endif
                                             @if (! ($terkunci ?? false))
-                                                <form x-show="ubah" x-cloak method="POST" action="{{ route('admin.nilai.koreksi', $sel) }}" class="mt-2 p-2.5 rounded-[10px] border border-garis bg-kertas text-left space-y-2 min-w-[190px]">
+                                                <form x-show="ubah" x-cloak method="POST" action="{{ route('admin.nilai.koreksi', $sel) }}" class="mt-2 p-3 rounded-[8px] border border-garis bg-kertas text-left space-y-2 min-w-[190px]">
                                                     @csrf
                                                     @method('PUT')
-                                                    <input type="text" name="nilai" value="{{ $sel->nilai }}" required inputmode="decimal" class="w-full min-h-[40px] rounded-[10px] border border-garis bg-permukaan px-2.5 text-sm">
-                                                    <input type="text" name="alasan" required placeholder="Alasan koreksi" class="w-full min-h-[40px] rounded-[10px] border border-garis bg-permukaan px-2.5 text-sm">
-                                                    <div class="flex gap-1.5">
-                                                        <button type="submit" class="min-h-[36px] px-3 rounded-[10px] bg-tinta text-white text-xs font-medium cursor-pointer">Simpan</button>
-                                                        <button type="button" @click="ubah = false" class="min-h-[36px] px-2.5 rounded-[10px] text-xs text-teks-redup hover:bg-permukaan cursor-pointer">Batal</button>
+                                                    <input type="text" name="nilai" value="{{ $sel->nilai }}" required inputmode="decimal" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-sm">
+                                                    <input type="text" name="alasan" required placeholder="Alasan koreksi" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-sm">
+                                                    <div class="flex gap-2">
+                                                        <button type="submit" class="min-h-8 px-3 rounded-[8px] bg-tinta text-white text-xs font-medium cursor-pointer">Simpan</button>
+                                                        <button type="button" @click="ubah = false" class="min-h-8 px-3 rounded-[8px] text-xs text-teks-redup hover:bg-permukaan cursor-pointer">Batal</button>
                                                     </div>
                                                 </form>
                                             @endif

@@ -59,26 +59,26 @@
                     x-model="q"
                     @input="cari()"
                     placeholder="Ketik nama siswa, NIS, atau NISN (min. 2 karakter)..."
-                    class="flex-1 min-h-[40px] bg-transparent border-0 focus:outline-none focus:ring-0 text-base sm:text-sm text-teks"
+                    class="flex-1 min-h-10 bg-transparent border-0 focus:outline-none focus:ring-0 text-base sm:text-sm text-teks"
                 >
-                <button type="button" @click="buka = false" aria-label="Tutup pencarian" class="h-8 w-8 rounded-[10px] inline-flex items-center justify-center text-teks-redup hover:bg-kertas cursor-pointer">
+                <button type="button" @click="buka = false" aria-label="Tutup pencarian" class="h-8 w-8 rounded-[8px] inline-flex items-center justify-center text-teks-redup hover:bg-kertas cursor-pointer">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 
             <div class="max-h-[60vh] overflow-y-auto divide-y divide-garis">
                 <template x-if="memuat">
-                    <div class="px-5 py-8 text-center text-sm text-teks-redup">Mencari siswa...</div>
+                    <div class="px-6 py-8 text-center text-sm text-teks-redup">Mencari siswa...</div>
                 </template>
 
                 <template x-if="!memuat && q.trim().length < 2">
-                    <div class="px-5 py-8 text-center text-xs text-teks-redup">
+                    <div class="px-6 py-8 text-center text-xs text-teks-redup">
                         Cari siswa berdasarkan nama, NIS, atau NISN untuk langsung melihat profil nilai semester 1–6, peringkat, status SNBP, dan unduh transkrip PDF.
                     </div>
                 </template>
 
                 <template x-if="!memuat && q.trim().length >= 2 && hasil.length === 0">
-                    <div class="px-5 py-8 text-center text-sm text-teks-redup">
+                    <div class="px-6 py-8 text-center text-sm text-teks-redup">
                         Tidak ditemukan siswa yang cocok dengan "<span class="font-semibold text-teks" x-text="q.trim()"></span>".
                     </div>
                 </template>
@@ -95,10 +95,10 @@
                             </p>
                         </a>
                         <div class="flex items-center gap-2 shrink-0">
-                            <a :href="item.transkrip_url" class="min-h-[34px] px-2.5 inline-flex items-center rounded-[10px] border border-garis bg-permukaan text-xs font-semibold text-tinta hover:bg-kertas">
+                            <a :href="item.transkrip_url" class="min-h-8 px-3 inline-flex items-center rounded-[8px] border border-garis bg-permukaan text-xs font-semibold text-tinta hover:bg-kertas">
                                 PDF
                             </a>
-                            <a :href="item.url" class="min-h-[34px] px-2.5 inline-flex items-center rounded-[10px] bg-tinta text-xs font-semibold text-white hover:bg-tinta-gelap">
+                            <a :href="item.url" class="min-h-8 px-3 inline-flex items-center rounded-[8px] bg-tinta text-xs font-semibold text-white hover:bg-tinta-gelap">
                                 Profil
                             </a>
                         </div>

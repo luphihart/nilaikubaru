@@ -30,10 +30,15 @@
     --font-isi: 'Figtree', system-ui, -apple-system, sans-serif;
     --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
 
-    /* Radius bertingkat */
-    --radius-kontrol: 10px;
+    /* Radius bertingkat (selaras grid 4/8pt) */
+    --radius-kontrol: 8px;
     --radius-kartu: 16px;
-    --radius-posisi: 20px;
+    --radius-posisi: 24px;
+
+    /* Elevasi & fokus */
+    --shadow-kartu: 0 1px 2px 0 rgb(14 59 67 / 0.04), 0 1px 3px 0 rgb(14 59 67 / 0.03);
+    --shadow-mengambang: 0 8px 24px -4px rgb(14 59 67 / 0.08), 0 2px 6px -1px rgb(14 59 67 / 0.04);
+    --shadow-fokus: 0 0 0 3px rgb(14 59 67 / 0.16);
 }
 
 @layer base {
@@ -95,7 +100,7 @@
     select:focus,
     textarea:focus {
         border-color: var(--color-tinta);
-        box-shadow: 0 0 0 3px rgba(14, 59, 67, 0.12);
+        box-shadow: var(--shadow-fokus);
         outline: none;
     }
 

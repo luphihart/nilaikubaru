@@ -20,10 +20,10 @@
             keterangan="Hubungi admin sekolah untuk menautkan akun Anda sebagai wali kelas pada menu Kelas."
         />
     @else
-        <form method="GET" action="{{ route('wali-kelas.ranking.index') }}" class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-[1fr_14rem_auto] items-end gap-3">
+        <form method="GET" action="{{ route('wali-kelas.ranking.index') }}" class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-[1fr_14rem_auto] items-end gap-3">
             <div class="w-full min-w-0">
                 <label for="wk_rk_kelas" class="block text-xs font-medium text-teks-redup mb-1">Kelas ampu</label>
-                <select id="wk_rk_kelas" name="kelas_id" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="wk_rk_kelas" name="kelas_id" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     @foreach ($kelasDiampu as $k)
                         <option value="{{ $k->id }}" @selected($kelasTerpilih?->id === $k->id)>
                             {{ $k->nama }} ({{ $k->jurusan->kode }} · TA {{ $k->tahunAjaran->nama }})
@@ -33,7 +33,7 @@
             </div>
             <div class="w-full">
                 <label for="wk_rk_sem" class="block text-xs font-medium text-teks-redup mb-1">Periode nilai</label>
-                <select id="wk_rk_sem" name="semester" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="wk_rk_sem" name="semester" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     @foreach ($semesterTersedia as $s)
                         <option value="{{ $s }}" @selected(! $modeRekap && $semester === $s)>Semester {{ $s }}</option>
                     @endforeach
@@ -54,7 +54,7 @@
                         @foreach ($rekapRankings as $r)
                             <div class="p-4">
                                 <div class="flex items-start justify-between gap-2">
-                                    <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="flex items-center gap-3 min-w-0">
                                         <span class="h-9 w-9 shrink-0 rounded-full inline-flex items-center justify-center font-judul text-sm font-bold tabular-nums bg-kertas border border-garis text-tinta">
                                             {{ $r->is_lengkap ? '#'.$r->rank_jurusan : '—' }}
                                         </span>
@@ -65,16 +65,16 @@
                                     </div>
                                     <x-badge-status :status="$r->is_lengkap ? 'sukses' : 'belum_lengkap'" :teks="$r->is_lengkap ? 'Lengkap' : 'Belum lengkap'" />
                                 </div>
-                                <div class="mt-3 rounded-[10px] bg-kertas/80 border border-garis/70 px-3 py-2 flex items-center justify-between">
+                                <div class="mt-3 rounded-[8px] bg-kertas/80 border border-garis/70 px-3 py-2 flex items-center justify-between">
                                     <span class="text-xs font-medium text-teks-redup">Rata-rata Sem 1–5</span>
                                     <span class="font-judul text-base font-bold text-tinta tabular-nums">{{ $r->rata_rata_snbp !== null ? number_format((float) $r->rata_rata_snbp, 2, ',', '.') : '—' }}</span>
                                 </div>
-                                <div class="mt-2 grid grid-cols-5 gap-1.5">
+                                <div class="mt-2 grid grid-cols-5 gap-2">
                                     @for ($s = 1; $s <= 5; $s++)
                                         @php $v = $r->{'rata_sem'.$s}; @endphp
-                                        <div class="rounded-[10px] bg-kertas/50 border border-garis/60 px-1 py-1.5 text-center">
-                                            <div class="text-[11px] text-teks-redup">S{{ $s }}</div>
-                                            <div class="text-xs font-semibold text-teks tabular-nums mt-0.5">{{ $v !== null ? number_format((float) $v, 2, ',', '.') : '—' }}</div>
+                                        <div class="rounded-[8px] bg-kertas/50 border border-garis/60 px-1 py-2 text-center">
+                                            <div class="text-xs text-teks-redup">S{{ $s }}</div>
+                                            <div class="text-xs font-semibold text-teks tabular-nums mt-1">{{ $v !== null ? number_format((float) $v, 2, ',', '.') : '—' }}</div>
                                         </div>
                                     @endfor
                                 </div>
@@ -132,7 +132,7 @@
                             @php $tigaBesar = $r->is_lengkap && $r->rank_kelas !== null && $r->rank_kelas <= 3; @endphp
                             <div class="p-4 {{ $tigaBesar ? 'bg-kunyit-lembut/40' : '' }}">
                                 <div class="flex items-start justify-between gap-2">
-                                    <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="flex items-center gap-3 min-w-0">
                                         <span class="h-9 w-9 shrink-0 rounded-full inline-flex items-center justify-center font-judul text-sm font-bold tabular-nums {{ $tigaBesar ? 'bg-kunyit text-teks' : 'bg-kertas border border-garis text-tinta' }}">
                                             {{ $r->is_lengkap ? '#'.$r->rank_kelas : '—' }}
                                         </span>
@@ -144,16 +144,16 @@
                                     <x-badge-status :status="$r->is_lengkap ? 'sukses' : 'belum_lengkap'" :teks="$r->is_lengkap ? 'Lengkap' : 'Belum lengkap'" />
                                 </div>
                                 <div class="mt-3 grid grid-cols-3 gap-2">
-                                    <div class="rounded-[10px] bg-kertas/70 border border-garis/70 px-2 py-2 text-center">
-                                        <div class="text-[11px] text-teks-redup">Rata-rata</div>
-                                        <div class="font-judul text-sm font-bold text-tinta tabular-nums mt-0.5">{{ $r->rata_rata !== null ? number_format((float) $r->rata_rata, 2, ',', '.') : '—' }}</div>
+                                    <div class="rounded-[8px] bg-kertas/70 border border-garis/70 px-2 py-2 text-center">
+                                        <div class="text-xs text-teks-redup">Rata-rata</div>
+                                        <div class="font-judul text-sm font-bold text-tinta tabular-nums mt-1">{{ $r->rata_rata !== null ? number_format((float) $r->rata_rata, 2, ',', '.') : '—' }}</div>
                                     </div>
-                                    <div class="rounded-[10px] bg-kertas/50 border border-garis/60 px-2 py-2 text-center">
-                                        <div class="text-[11px] text-teks-redup">Rank kelas</div>
+                                    <div class="rounded-[8px] bg-kertas/50 border border-garis/60 px-2 py-2 text-center">
+                                        <div class="text-xs text-teks-redup">Rank kelas</div>
                                         <div class="text-xs font-semibold text-teks tabular-nums mt-1">{{ $r->is_lengkap ? "{$r->rank_kelas} / {$r->total_kelas}" : '—' }}</div>
                                     </div>
-                                    <div class="rounded-[10px] bg-kertas/50 border border-garis/60 px-2 py-2 text-center">
-                                        <div class="text-[11px] text-teks-redup">Rank jurusan</div>
+                                    <div class="rounded-[8px] bg-kertas/50 border border-garis/60 px-2 py-2 text-center">
+                                        <div class="text-xs text-teks-redup">Rank jurusan</div>
                                         <div class="text-xs font-semibold text-teks tabular-nums mt-1">{{ $r->is_lengkap ? "{$r->rank_jurusan} / {$r->total_jurusan}" : '—' }}</div>
                                     </div>
                                 </div>

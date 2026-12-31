@@ -6,7 +6,7 @@
         </div>
 
         <form method="GET" action="{{ route('bk.eligible.index') }}" class="w-full sm:w-auto">
-            <select name="tahun_ajaran_id" aria-label="Pilih tahun ajaran" onchange="this.form.submit()" class="w-full sm:w-auto min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+            <select name="tahun_ajaran_id" aria-label="Pilih tahun ajaran" onchange="this.form.submit()" class="w-full sm:w-auto min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                 @foreach ($tahunAjarans as $t)
                     <option value="{{ $t->id }}" @selected($taTerpilih == $t->id)>TA {{ $t->nama }}</option>
                 @endforeach
@@ -22,14 +22,14 @@
     @else
         <div class="mb-4 flex flex-wrap items-center gap-2">
             @foreach ($jurusans as $j)
-                <a href="{{ route('bk.eligible.index', ['tahun_ajaran_id' => $taTerpilih, 'jurusan_id' => $j->id]) }}" class="min-h-[40px] px-4 inline-flex items-center rounded-full text-sm font-semibold transition {{ $jurusanTerpilih === $j->id ? 'bg-tinta text-white shadow-xs' : 'bg-permukaan border border-garis text-teks hover:bg-kertas' }}">
+                <a href="{{ route('bk.eligible.index', ['tahun_ajaran_id' => $taTerpilih, 'jurusan_id' => $j->id]) }}" class="min-h-10 px-4 inline-flex items-center rounded-full text-sm font-semibold transition {{ $jurusanTerpilih === $j->id ? 'bg-tinta text-white shadow-xs' : 'bg-permukaan border border-garis text-teks hover:bg-kertas' }}">
                     {{ $j->kode }}
                 </a>
             @endforeach
         </div>
 
         <div class="rounded-[16px] border border-garis bg-permukaan overflow-hidden" x-data="{ buktiModal: null }">
-            <div class="px-5 py-4 border-b border-garis flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="px-6 py-4 border-b border-garis flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p class="text-sm text-teks-redup">
                     Kuota: <strong class="text-teks tabular-nums">{{ $kuota }}</strong> ·
                     Pendaftar aktif: <strong class="text-teks tabular-nums">{{ $daftarEligible->count() }}</strong> ·
@@ -69,7 +69,7 @@
                         @endif
                         <div class="p-4">
                             <div class="flex items-start justify-between gap-2">
-                                <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="flex items-center gap-3 min-w-0">
                                     <span class="h-9 w-9 shrink-0 rounded-full inline-flex items-center justify-center font-judul text-sm font-bold tabular-nums {{ $row['status']->value === 'eligible' ? 'bg-sukses-lembut text-sukses' : 'bg-kertas border border-garis text-tinta' }}">
                                         #{{ $row['urutan'] }}
                                     </span>
@@ -84,26 +84,26 @@
                             </div>
 
                             <div class="mt-3 grid grid-cols-3 gap-2">
-                                <div class="rounded-[10px] bg-kertas/50 border border-garis/60 px-2.5 py-2 text-center">
-                                    <div class="text-[11px] text-teks-redup">Rata 1–5</div>
+                                <div class="rounded-[8px] bg-kertas/50 border border-garis/60 px-3 py-2 text-center">
+                                    <div class="text-xs text-teks-redup">Rata 1–5</div>
                                     <div class="text-xs font-semibold text-teks tabular-nums mt-1">{{ number_format($row['rata_rata_snbp'], 2, ',', '.') }}</div>
                                 </div>
-                                <div class="rounded-[10px] bg-kertas/50 border border-garis/60 px-2.5 py-2 text-center">
-                                    <div class="text-[11px] text-teks-redup">Poin</div>
+                                <div class="rounded-[8px] bg-kertas/50 border border-garis/60 px-3 py-2 text-center">
+                                    <div class="text-xs text-teks-redup">Poin</div>
                                     <div class="text-xs font-semibold tabular-nums mt-1 {{ $row['poin_prestasi'] > 0 ? 'text-sukses' : 'text-teks-redup' }}">
                                         {{ $row['poin_prestasi'] > 0 ? '+'.number_format($row['poin_prestasi'], 2, ',', '.') : '0' }}
                                     </div>
                                 </div>
-                                <div class="rounded-[10px] bg-kertas/80 border border-garis/70 px-2.5 py-2 text-center">
-                                    <div class="text-[11px] text-teks-redup">Skor akhir</div>
-                                    <div class="font-judul text-sm font-bold text-tinta tabular-nums mt-0.5">{{ number_format($row['skor_akhir'], 2, ',', '.') }}</div>
+                                <div class="rounded-[8px] bg-kertas/80 border border-garis/70 px-3 py-2 text-center">
+                                    <div class="text-xs text-teks-redup">Skor akhir</div>
+                                    <div class="font-judul text-sm font-bold text-tinta tabular-nums mt-1">{{ number_format($row['skor_akhir'], 2, ',', '.') }}</div>
                                 </div>
                             </div>
 
                             @if ($row['punya_prestasi'])
-                                <div class="mt-3 rounded-[10px] border border-garis bg-kertas/50 p-3 space-y-1.5">
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="px-2 py-0.5 rounded-full bg-tinta/10 text-tinta text-[11px] font-semibold">
+                                <div class="mt-3 rounded-[8px] border border-garis bg-kertas/50 p-3 space-y-2">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2 py-1 rounded-full bg-tinta/10 text-tinta text-xs font-semibold">
                                             {{ $row['prestasi_tingkat']?->label() ?? '—' }}
                                         </span>
                                         @if ($row['prestasi_status'])
@@ -115,7 +115,7 @@
                                     </div>
                                     <p class="text-xs font-semibold text-teks leading-snug">{{ $row['prestasi_nama'] }}</p>
                                     @if ($modalPayload)
-                                        <button type="button" @click="buktiModal = @js($modalPayload)" class="inline-flex items-center gap-1 min-h-[36px] text-xs font-semibold text-tinta hover:underline cursor-pointer">
+                                        <button type="button" @click="buktiModal = @js($modalPayload)" class="inline-flex items-center gap-1 min-h-8 text-xs font-semibold text-tinta hover:underline cursor-pointer">
                                             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-7.5 9.75-7.5S21.75 12 21.75 12s-3.75 7.5-9.75 7.5S2.25 12 2.25 12z"/><circle cx="12" cy="12" r="3"/></svg>
                                             <span>Lihat bukti sertifikat</span>
                                         </button>
@@ -165,7 +165,7 @@
                                 <tr class="hover:bg-kertas/50 align-top">
                                     <td class="px-4 py-3 text-right font-judul font-bold text-tinta tabular-nums">{{ $row['urutan'] }}</td>
                                     <td class="px-4 py-3 sticky left-0 z-10 bg-permukaan max-w-[160px] sm:max-w-[240px] shadow-[2px_0_4px_-2px_rgba(22,36,42,0.08)]">
-                                        <div class="flex items-center gap-2.5">
+                                        <div class="flex items-center gap-3">
                                             <span class="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-judul font-bold {{ $row['status']->value === 'eligible' ? 'bg-sukses-lembut text-sukses' : 'bg-kertas text-tinta border border-garis' }}">
                                                 {{ strtoupper(substr($row['nama'], 0, 1)) }}
                                             </span>
@@ -181,7 +181,7 @@
                                         @if ($row['punya_prestasi'])
                                             <div class="space-y-1">
                                                 <div class="flex flex-wrap items-center gap-1">
-                                                    <span class="px-2 py-0.5 rounded-full bg-tinta/10 text-tinta text-[11px] font-semibold">
+                                                    <span class="px-2 py-1 rounded-full bg-tinta/10 text-tinta text-xs font-semibold">
                                                         {{ $row['prestasi_tingkat']?->label() ?? '—' }}
                                                     </span>
                                                     @if ($row['prestasi_status'])
@@ -229,27 +229,27 @@
                 aria-modal="true"
             >
                 <div @click.outside="buktiModal = null" class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-[16px] border border-garis bg-permukaan shadow-xl overflow-hidden">
-                    <div class="px-5 py-4 border-b border-garis flex items-start justify-between gap-3">
+                    <div class="px-6 py-4 border-b border-garis flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <h3 class="font-judul text-base font-bold text-teks truncate" x-text="buktiModal?.nama"></h3>
-                            <p class="text-xs text-teks-redup mt-0.5">
+                            <p class="text-xs text-teks-redup mt-1">
                                 <span class="font-semibold text-tinta" x-text="buktiModal?.tingkat"></span>
                                 · <span x-text="buktiModal?.prestasi"></span>
                             </p>
                         </div>
-                        <button type="button" @click="buktiModal = null" aria-label="Tutup pratinjau" class="h-9 w-9 shrink-0 rounded-[10px] inline-flex items-center justify-center text-teks-redup hover:bg-kertas hover:text-teks cursor-pointer">
+                        <button type="button" @click="buktiModal = null" aria-label="Tutup pratinjau" class="h-9 w-9 shrink-0 rounded-[8px] inline-flex items-center justify-center text-teks-redup hover:bg-kertas hover:text-teks cursor-pointer">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
                     </div>
                     <div class="flex-1 overflow-auto bg-kertas p-4 flex items-center justify-center min-h-[300px]">
                         <template x-if="buktiModal && buktiModal.isPdf">
-                            <iframe :src="buktiModal.url" class="w-full h-[65vh] rounded-[10px] border border-garis bg-white" title="Pratinjau sertifikat PDF"></iframe>
+                            <iframe :src="buktiModal.url" class="w-full h-[65vh] rounded-[8px] border border-garis bg-white" title="Pratinjau sertifikat PDF"></iframe>
                         </template>
                         <template x-if="buktiModal && !buktiModal.isPdf">
-                            <img :src="buktiModal.url" :alt="'Sertifikat ' + buktiModal.nama" class="max-h-[65vh] w-auto rounded-[10px] border border-garis object-contain bg-white">
+                            <img :src="buktiModal.url" :alt="'Sertifikat ' + buktiModal.nama" class="max-h-[65vh] w-auto rounded-[8px] border border-garis object-contain bg-white">
                         </template>
                     </div>
-                    <div class="px-5 py-3 border-t border-garis bg-permukaan flex flex-wrap items-center justify-between gap-2">
+                    <div class="px-6 py-3 border-t border-garis bg-permukaan flex flex-wrap items-center justify-between gap-2">
                         <a :href="buktiModal?.url" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-tinta hover:underline">
                             Buka berkas di tab baru
                         </a>

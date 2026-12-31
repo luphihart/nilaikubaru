@@ -34,7 +34,7 @@
             <div class="mt-2">
                 <x-badge-status :status="$siswa->status->value === 'aktif' ? 'aktif' : 'nonaktif'" :teks="$siswa->status->label()" />
             </div>
-            <p class="mt-1.5 text-xs text-teks-redup">{{ $kelasTerakhir?->kelas?->nama ? 'Kelas terakhir: '.$kelasTerakhir->kelas->nama : 'Belum masuk kelas' }}</p>
+            <p class="mt-2 text-xs text-teks-redup">{{ $kelasTerakhir?->kelas?->nama ? 'Kelas terakhir: '.$kelasTerakhir->kelas->nama : 'Belum masuk kelas' }}</p>
         </div>
 
         <div class="rounded-[16px] border border-garis bg-permukaan p-4">
@@ -66,7 +66,7 @@
                 @endif
             </div>
             @if ($pendaftaranSnbp?->punya_prestasi)
-                <p class="mt-1.5 text-xs text-teks-redup truncate" title="{{ $pendaftaranSnbp->prestasi_nama }}">
+                <p class="mt-2 text-xs text-teks-redup truncate" title="{{ $pendaftaranSnbp->prestasi_nama }}">
                     Prestasi: {{ $pendaftaranSnbp->prestasi_tingkat?->label() }} ({{ $pendaftaranSnbp->prestasi_status?->label() }})
                 </p>
             @endif
@@ -75,19 +75,19 @@
 
     <div class="grid lg:grid-cols-12 gap-6 mb-6">
         {{-- Riwayat Kelas --}}
-        <div class="lg:col-span-5 rounded-[16px] border border-garis bg-permukaan p-5">
+        <div class="lg:col-span-5 rounded-[16px] border border-garis bg-permukaan p-6">
             <h2 class="font-judul text-base font-semibold text-teks mb-3">Riwayat kelas</h2>
             @if ($riwayatKelas->isEmpty())
                 <p class="text-sm text-teks-redup">Belum ada riwayat penempatan kelas.</p>
             @else
                 <div class="divide-y divide-garis">
                     @foreach ($riwayatKelas as $rk)
-                        <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2 text-sm">
+                        <div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-2 text-sm">
                             <div>
                                 <p class="font-semibold text-teks">{{ $rk->kelas?->nama }}</p>
                                 <p class="text-xs text-teks-redup">Tingkat {{ $rk->kelas?->tingkat }}</p>
                             </div>
-                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-kertas border border-garis font-medium text-tinta">
+                            <span class="text-xs px-3 py-1 rounded-full bg-kertas border border-garis font-medium text-tinta">
                                 TA {{ $rk->tahunAjaran?->nama }}
                             </span>
                         </div>
@@ -98,31 +98,31 @@
 
         {{-- Peringkat per Semester --}}
         <div class="lg:col-span-7 rounded-[16px] border border-garis bg-permukaan overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-garis">
+            <div class="px-6 py-4 border-b border-garis">
                 <h2 class="font-judul text-base font-semibold text-teks">Ringkasan peringkat semester 1–5</h2>
             </div>
             @if ($rankingSemesters->isEmpty())
-                <p class="p-5 text-sm text-teks-redup">Belum ada data peringkat semester.</p>
+                <p class="p-6 text-sm text-teks-redup">Belum ada data peringkat semester.</p>
             @else
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm text-left">
                         <thead class="bg-kertas text-teks-redup border-b border-garis">
                             <tr>
-                                <th scope="col" class="px-4 py-2.5 font-semibold">Semester</th>
-                                <th scope="col" class="px-4 py-2.5 font-semibold">Kelas</th>
-                                <th scope="col" class="px-4 py-2.5 font-semibold text-right">Rata-rata</th>
-                                <th scope="col" class="px-4 py-2.5 font-semibold text-right">Rank kelas</th>
-                                <th scope="col" class="px-4 py-2.5 font-semibold text-right">Rank jurusan</th>
+                                <th scope="col" class="px-4 py-3 font-semibold">Semester</th>
+                                <th scope="col" class="px-4 py-3 font-semibold">Kelas</th>
+                                <th scope="col" class="px-4 py-3 font-semibold text-right">Rata-rata</th>
+                                <th scope="col" class="px-4 py-3 font-semibold text-right">Rank kelas</th>
+                                <th scope="col" class="px-4 py-3 font-semibold text-right">Rank jurusan</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-garis">
                             @foreach ($rankingSemesters as $r)
                                 <tr>
-                                    <td class="px-4 py-2.5 font-semibold text-teks">Sem {{ $r->semester }}</td>
-                                    <td class="px-4 py-2.5 text-teks-redup">{{ $r->kelas?->nama }}</td>
-                                    <td class="px-4 py-2.5 text-right font-semibold tabular-nums text-tinta">{{ $r->rata_rata !== null ? number_format((float) $r->rata_rata, 2, ',', '.') : '—' }}</td>
-                                    <td class="px-4 py-2.5 text-right tabular-nums">{{ $r->is_lengkap ? "{$r->rank_kelas}/{$r->total_kelas}" : '—' }}</td>
-                                    <td class="px-4 py-2.5 text-right tabular-nums">{{ $r->is_lengkap ? "{$r->rank_jurusan}/{$r->total_jurusan}" : '—' }}</td>
+                                    <td class="px-4 py-3 font-semibold text-teks">Sem {{ $r->semester }}</td>
+                                    <td class="px-4 py-3 text-teks-redup">{{ $r->kelas?->nama }}</td>
+                                    <td class="px-4 py-3 text-right font-semibold tabular-nums text-tinta">{{ $r->rata_rata !== null ? number_format((float) $r->rata_rata, 2, ',', '.') : '—' }}</td>
+                                    <td class="px-4 py-3 text-right tabular-nums">{{ $r->is_lengkap ? "{$r->rank_kelas}/{$r->total_kelas}" : '—' }}</td>
+                                    <td class="px-4 py-3 text-right tabular-nums">{{ $r->is_lengkap ? "{$r->rank_jurusan}/{$r->total_jurusan}" : '—' }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -134,14 +134,14 @@
 
     {{-- Nilai per Semester (Tab Alpine) --}}
     <div class="rounded-[16px] border border-garis bg-permukaan overflow-hidden" x-data="{ semTab: 1 }">
-        <div class="px-5 py-4 border-b border-garis flex flex-wrap items-center justify-between gap-3">
+        <div class="px-6 py-4 border-b border-garis flex flex-wrap items-center justify-between gap-3">
             <h2 class="font-judul text-base font-semibold text-teks">Rincian nilai per semester</h2>
-            <div class="flex gap-1.5 overflow-x-auto">
+            <div class="flex gap-2 overflow-x-auto">
                 @for ($s = 1; $s <= 5; $s++)
                     <button
                         type="button"
                         @click="semTab = {{ $s }}"
-                        class="min-h-[36px] px-3 rounded-full text-xs font-semibold transition cursor-pointer"
+                        class="min-h-8 px-3 rounded-full text-xs font-semibold transition cursor-pointer"
                         :class="semTab === {{ $s }} ? 'bg-tinta text-white' : 'bg-kertas text-teks hover:bg-garis/50'"
                     >
                         Sem {{ $s }} ({{ $nilaiPerSemester[$s]->count() }})
@@ -158,10 +158,10 @@
                     <div class="divide-y divide-garis">
                         @foreach ($nilaiPerSemester[$s] as $n)
                             @php $bawah = $pengaturanSekolah->nilaiDiBawahKktp($n->nilai); @endphp
-                            <div class="px-5 py-3 flex items-center justify-between gap-3 {{ $bawah ? 'bg-bahaya-lembut/40' : '' }}">
+                            <div class="px-6 py-3 flex items-center justify-between gap-3 {{ $bawah ? 'bg-bahaya-lembut/40' : '' }}">
                                 <div class="min-w-0">
                                     <p class="text-sm font-medium text-teks">{{ $n->mapel?->nama }}</p>
-                                    <div class="flex items-center gap-2 mt-0.5">
+                                    <div class="flex items-center gap-2 mt-1">
                                         <span class="text-xs text-teks-redup">{{ $n->mapel?->kode }}</span>
                                         @if ($bawah)
                                             <x-badge-status status="bahaya" teks="Di bawah KKTP" />

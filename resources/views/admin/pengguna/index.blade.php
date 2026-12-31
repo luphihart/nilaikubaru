@@ -24,7 +24,7 @@
 
         @if (session('import_pengguna_errors'))
             @php $errPengguna = session('import_pengguna_errors'); @endphp
-            <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-5 text-bahaya" role="alert">
+            <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-6 text-bahaya" role="alert">
                 <h2 class="font-judul text-base sm:text-lg font-bold flex items-center gap-2">
                     <svg class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path stroke-linecap="round" d="M7.5 7.5l5 5m0-5l-5 5"/></svg>
                     <span>Impor pengguna dibatalkan. Tidak ada akun yang disimpan.</span>
@@ -41,9 +41,9 @@
         @endif
 
         <div class="mb-4 flex flex-wrap gap-2">
-            <a href="{{ route('admin.pengguna.index') }}" class="min-h-[44px] px-4 inline-flex items-center rounded-full text-sm font-medium transition {{ $roleFilter === '' ? 'bg-tinta text-white' : 'bg-permukaan border border-garis text-teks hover:bg-kertas' }}">Semua</a>
+            <a href="{{ route('admin.pengguna.index') }}" class="min-h-10 px-4 inline-flex items-center rounded-full text-sm font-medium transition {{ $roleFilter === '' ? 'bg-tinta text-white' : 'bg-permukaan border border-garis text-teks hover:bg-kertas' }}">Semua</a>
             @foreach ($roles as $r)
-                <a href="{{ route('admin.pengguna.index', ['role' => $r->value]) }}" class="min-h-[44px] px-4 inline-flex items-center rounded-full text-sm font-medium transition {{ $roleFilter === $r->value ? 'bg-tinta text-white' : 'bg-permukaan border border-garis text-teks hover:bg-kertas' }}">{{ $r->label() }}</a>
+                <a href="{{ route('admin.pengguna.index', ['role' => $r->value]) }}" class="min-h-10 px-4 inline-flex items-center rounded-full text-sm font-medium transition {{ $roleFilter === $r->value ? 'bg-tinta text-white' : 'bg-permukaan border border-garis text-teks hover:bg-kertas' }}">{{ $r->label() }}</a>
             @endforeach
         </div>
 
@@ -95,10 +95,10 @@
         {{-- Modal Tambah Akun --}}
         <div x-show="modalTambah" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-tambah-pengguna">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalTambah = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between mb-4">
                     <h2 id="judul-tambah-pengguna" class="font-judul text-lg font-semibold text-teks">Tambah akun Admin / BK / Wali Kelas</h2>
-                    <button type="button" @click="modalTambah = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalTambah = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>
@@ -106,22 +106,22 @@
                     @csrf
                     <div>
                         <label for="name" class="block text-sm font-medium text-teks mb-1">Nama lengkap</label>
-                        <input id="name" name="name" type="text" value="{{ old('name') }}" required maxlength="120" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="name" name="name" type="text" value="{{ old('name') }}" required maxlength="120" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('name') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="username" class="block text-sm font-medium text-teks mb-1">Username</label>
-                        <input id="username" name="username" type="text" value="{{ old('username') }}" required maxlength="50" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="username" name="username" type="text" value="{{ old('username') }}" required maxlength="50" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('username') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="email" class="block text-sm font-medium text-teks mb-1">Email (opsional)</label>
-                        <input id="email" name="email" type="email" value="{{ old('email') }}" maxlength="150" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="email" name="email" type="email" value="{{ old('email') }}" maxlength="150" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('email') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="role" class="block text-sm font-medium text-teks mb-1">Role</label>
-                        <select id="role" name="role" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="role" name="role" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             <option value="wali_kelas" @selected(old('role') === 'wali_kelas')>Wali Kelas (cek nilai kelas ampu)</option>
                             <option value="bk" @selected(old('role') === 'bk')>Guru BK (hanya baca)</option>
                             <option value="admin" @selected(old('role') === 'admin')>Admin</option>
@@ -138,10 +138,10 @@
         {{-- Modal Impor Pengguna --}}
         <div x-show="modalImpor" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-impor-pengguna">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalImpor = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl">
                 <div class="flex items-center justify-between mb-2">
                     <h2 id="judul-impor-pengguna" class="font-judul text-lg font-semibold text-teks">Impor pengguna dari Excel</h2>
-                    <button type="button" @click="modalImpor = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalImpor = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>

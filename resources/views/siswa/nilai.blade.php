@@ -14,7 +14,7 @@
         }"
         @keydown.escape.window="modalLapor = false"
     >
-    <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+    <div class="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
             <h1 class="font-judul text-2xl sm:text-3xl font-bold text-teks">Nilai per mapel</h1>
             <p class="mt-1 text-sm text-teks-redup">{{ $siswa->nama }} · {{ $siswa->jurusan->nama }}</p>
@@ -34,7 +34,7 @@
     </div>
 
     {{-- Tab semester 1..5 | PKL (dapat digeser horizontal di HP, Design.md 5.3) --}}
-    <div class="mb-5 flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1">
+    <div class="mb-6 flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1">
         @for ($s = 1; $s <= 5; $s++)
             @php
                 $aktif = $tab === (string) $s;
@@ -42,14 +42,14 @@
             @endphp
             <a
                 href="{{ route('siswa.nilai.index', ['tab' => $s]) }}"
-                class="shrink-0 min-h-[44px] px-4 inline-flex items-center justify-center rounded-full text-sm font-medium transition {{ $aktif ? 'bg-tinta text-white' : ($ada ? 'bg-permukaan border border-garis text-teks hover:bg-kertas' : 'bg-kertas border border-garis text-teks-redup') }}"
+                class="shrink-0 min-h-10 px-4 inline-flex items-center justify-center rounded-full text-sm font-medium transition {{ $aktif ? 'bg-tinta text-white' : ($ada ? 'bg-permukaan border border-garis text-teks hover:bg-kertas' : 'bg-kertas border border-garis text-teks-redup') }}"
             >
                 Sem {{ $s }}
             </a>
         @endfor
         <a
             href="{{ route('siswa.nilai.index', ['tab' => 'pkl']) }}"
-            class="shrink-0 min-h-[44px] px-4 inline-flex items-center justify-center rounded-full text-sm font-medium transition {{ $tab === 'pkl' ? 'bg-tinta text-white' : 'bg-permukaan border border-garis text-teks hover:bg-kertas' }}"
+            class="shrink-0 min-h-10 px-4 inline-flex items-center justify-center rounded-full text-sm font-medium transition {{ $tab === 'pkl' ? 'bg-tinta text-white' : 'bg-permukaan border border-garis text-teks hover:bg-kertas' }}"
         >
             PKL (Sem 6)
         </a>
@@ -57,10 +57,10 @@
 
     @if ($tab === 'pkl')
         @if ($nilaiPkl)
-            <div class="rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6">
+            <div class="rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6">
                 <p class="text-sm text-teks-redup">Nilai Praktik Kerja Lapangan (Semester 6)</p>
                 <p class="mt-2 font-judul text-5xl font-bold text-tinta tabular-nums">{{ number_format((float) $nilaiPkl->nilai, 2, ',', '.') }}</p>
-                <div class="mt-4 pt-4 border-t border-garis space-y-1.5 text-sm">
+                <div class="mt-4 pt-4 border-t border-garis space-y-2 text-sm">
                     <p><span class="text-teks-redup">Tempat PKL:</span> <strong class="text-teks">{{ $nilaiPkl->tempat_pkl ?? '—' }}</strong></p>
                     <p><span class="text-teks-redup">Tahun ajaran:</span> <strong class="text-teks">{{ $nilaiPkl->tahunAjaran->nama }}</strong></p>
                     @if ($nilaiPkl->keterangan)
@@ -83,7 +83,7 @@
             />
         @else
             @if ($ranking)
-                <div class="mb-4 rounded-[16px] border border-garis bg-permukaan p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="mb-4 rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <p class="text-xs text-teks-redup">Rata-rata semester {{ $tab }}</p>
                         <p class="font-judul text-3xl font-bold text-tinta tabular-nums">
@@ -118,10 +118,10 @@
             <div class="rounded-[16px] border border-garis bg-permukaan divide-y divide-garis overflow-hidden">
                 @foreach ($daftarNilai as $item)
                     @php $bawahKktp = $pengaturanSekolah->nilaiDiBawahKktp($item->nilai); @endphp
-                    <div class="flex items-center justify-between gap-4 px-4 sm:px-5 py-3.5 {{ $bawahKktp ? 'bg-bahaya-lembut/40' : '' }}">
+                    <div class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 {{ $bawahKktp ? 'bg-bahaya-lembut/40' : '' }}">
                         <div class="min-w-0">
                             <p class="font-medium text-teks">{{ $item->mapel->nama }}</p>
-                            <div class="mt-0.5 flex flex-wrap items-center gap-2">
+                            <div class="mt-1 flex flex-wrap items-center gap-2">
                                 <span class="text-xs text-teks-redup">{{ $item->mapel->kode }}</span>
                                 @if ($bawahKktp)
                                     <x-badge-status status="bahaya" teks="Di bawah KKTP" />
@@ -150,12 +150,12 @@
     {{-- Riwayat Laporan Ketidaksesuaian Nilai Siswa --}}
     @if ($riwayatLaporan->isNotEmpty())
         <div class="mt-6 rounded-[16px] border border-garis bg-permukaan overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-garis">
+            <div class="px-6 py-4 border-b border-garis">
                 <h2 class="font-judul text-base font-semibold text-teks">Riwayat laporan ketidaksesuaian nilai</h2>
             </div>
             <div class="divide-y divide-garis">
                 @foreach ($riwayatLaporan as $lap)
-                    <div class="px-5 py-3.5 space-y-1.5">
+                    <div class="px-6 py-4 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <p class="text-sm font-semibold text-teks">Sem {{ $lap->semester }} · {{ $lap->mapel?->nama }}</p>
                             <x-badge-status :status="$lap->status->badgeStatus()" :teks="$lap->status->label()" />
@@ -169,7 +169,7 @@
                         </p>
                         <p class="text-xs text-teks leading-relaxed">{{ $lap->keterangan }}</p>
                         @if ($lap->catatan_admin)
-                            <div class="rounded-[10px] bg-kertas px-3 py-2 text-xs text-teks-redup">
+                            <div class="rounded-[8px] bg-kertas px-3 py-2 text-xs text-teks-redup">
                                 <strong class="text-teks">Tanggapan admin:</strong> {{ $lap->catatan_admin }}
                             </div>
                         @endif
@@ -190,23 +190,23 @@
             aria-modal="true"
         >
             <div @click.outside="modalLapor = false" class="w-full max-w-md rounded-[16px] border border-garis bg-permukaan shadow-xl overflow-hidden">
-                <div class="px-5 py-4 border-b border-garis flex items-center justify-between gap-3">
+                <div class="px-6 py-4 border-b border-garis flex items-center justify-between gap-3">
                     <div>
                         <h3 class="font-judul text-lg font-bold text-teks">Lapor ketidaksesuaian nilai</h3>
-                        <p class="text-xs text-teks-redup mt-0.5">Semester {{ $tab }} · Cocokkan dengan buku rapor fisik Anda.</p>
+                        <p class="text-xs text-teks-redup mt-1">Semester {{ $tab }} · Cocokkan dengan buku rapor fisik Anda.</p>
                     </div>
-                    <button type="button" @click="modalLapor = false" aria-label="Tutup modal" class="h-9 w-9 rounded-[10px] inline-flex items-center justify-center text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalLapor = false" aria-label="Tutup modal" class="h-9 w-9 rounded-[8px] inline-flex items-center justify-center text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
 
-                <form method="POST" action="{{ route('siswa.laporan-nilai.store') }}" class="p-5 space-y-4">
+                <form method="POST" action="{{ route('siswa.laporan-nilai.store') }}" class="p-6 space-y-4">
                     @csrf
                     <input type="hidden" name="semester" value="{{ $tab }}">
 
                     <div>
                         <label for="lapor_mapel_id" class="block text-sm font-medium text-teks mb-1">Mata pelajaran <span class="text-bahaya">*</span></label>
-                        <select id="lapor_mapel_id" name="mapel_id" x-model="laporMapelId" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-sm">
+                        <select id="lapor_mapel_id" name="mapel_id" x-model="laporMapelId" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-sm">
                             <option value="">— Pilih mata pelajaran —</option>
                             @foreach ($mapelLapor as $m)
                                 <option value="{{ $m->id }}">{{ $m->nama }}</option>
@@ -215,19 +215,19 @@
                         @error('mapel_id') <p class="mt-1 text-xs text-bahaya">{{ $message }}</p> @enderror
                     </div>
 
-                    <div x-show="laporNilaiSistem !== ''" class="rounded-[10px] bg-kertas px-3 py-2 text-xs text-teks-redup">
+                    <div x-show="laporNilaiSistem !== ''" class="rounded-[8px] bg-kertas px-3 py-2 text-xs text-teks-redup">
                         Nilai tercatat di sistem saat ini: <strong class="text-teks tabular-nums" x-text="laporNilaiSistem"></strong>
                     </div>
 
                     <div>
                         <label for="nilai_seharusnya" class="block text-sm font-medium text-teks mb-1">Nilai di rapor fisik (opsional, 0–100)</label>
-                        <input id="nilai_seharusnya" name="nilai_seharusnya" type="text" inputmode="decimal" value="{{ old('nilai_seharusnya') }}" placeholder="Mis. 89" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm tabular-nums">
+                        <input id="nilai_seharusnya" name="nilai_seharusnya" type="text" inputmode="decimal" value="{{ old('nilai_seharusnya') }}" placeholder="Mis. 89" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm tabular-nums">
                         @error('nilai_seharusnya') <p class="mt-1 text-xs text-bahaya">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
                         <label for="lapor_keterangan" class="block text-sm font-medium text-teks mb-1">Penjelasan singkat <span class="text-bahaya">*</span></label>
-                        <textarea id="lapor_keterangan" name="keterangan" rows="3" required minlength="5" maxlength="500" placeholder="Mis. Di rapor cetak semester {{ $tab }} nilai tertulis 89, sedangkan di sistem masih 85." class="w-full rounded-[10px] border border-garis bg-permukaan px-3 py-2 text-sm">{{ old('keterangan') }}</textarea>
+                        <textarea id="lapor_keterangan" name="keterangan" rows="3" required minlength="5" maxlength="500" placeholder="Mis. Di rapor cetak semester {{ $tab }} nilai tertulis 89, sedangkan di sistem masih 85." class="w-full rounded-[8px] border border-garis bg-permukaan px-3 py-2 text-sm">{{ old('keterangan') }}</textarea>
                         @error('keterangan') <p class="mt-1 text-xs text-bahaya">{{ $message }}</p> @enderror
                     </div>
 

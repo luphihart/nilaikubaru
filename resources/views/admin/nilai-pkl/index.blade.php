@@ -6,7 +6,7 @@
 
     @if (session('import_errors'))
         @php $errorsList = session('import_errors'); @endphp
-        <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-5 text-bahaya" role="alert">
+        <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-6 text-bahaya" role="alert">
             <h2 class="font-judul text-base sm:text-lg font-bold flex items-center gap-2">
                 <svg class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path stroke-linecap="round" d="M7.5 7.5l5 5m0-5l-5 5"/></svg>
                 <span>Impor PKL dibatalkan. Tidak ada nilai yang disimpan.</span>
@@ -28,7 +28,7 @@
     @php $terkunci = $kunciSem6?->is_terkunci ?? false; @endphp
     @if ($taTerpilih)
         <div class="mb-6 rounded-[16px] border {{ $terkunci ? 'border-peringatan/40 bg-peringatan-lembut' : 'border-garis bg-permukaan' }} p-4 flex flex-wrap items-center justify-between gap-3" x-data="{ bukaModal: false }">
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-3">
                 <span class="font-judul font-semibold text-teks">Status Semester 6 (PKL):</span>
                 <x-badge-status :status="$terkunci ? 'peringatan' : 'sukses'" :teks="$terkunci ? 'Terkunci' : 'Terbuka'" />
             </div>
@@ -46,7 +46,7 @@
                         @csrf
                         <input type="hidden" name="tahun_ajaran_id" value="{{ $taTerpilih }}">
                         <input type="hidden" name="semester" value="6">
-                        <input type="text" name="alasan" required placeholder="Alasan membuka kunci" class="w-full sm:w-auto min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                        <input type="text" name="alasan" required placeholder="Alasan membuka kunci" class="w-full sm:w-auto min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                         <x-tombol type="submit" jenis="bahaya" class="w-full sm:w-auto">Buka</x-tombol>
                     </form>
                 </div>
@@ -55,7 +55,7 @@
     @endif
 
     <div
-        class="mb-6 rounded-[16px] border border-garis bg-permukaan p-5"
+        class="mb-6 rounded-[16px] border border-garis bg-permukaan p-6"
         x-data="{
             ta: '{{ old('tahun_ajaran_id', $taTerpilih) }}',
             cakupan: '{{ old('cakupan', 'kelas') }}',
@@ -96,7 +96,7 @@
             <div class="grid sm:grid-cols-3 gap-4">
                 <div>
                     <label for="pkl_ta" class="block text-sm font-medium text-teks mb-1">Tahun ajaran</label>
-                    <select id="pkl_ta" name="tahun_ajaran_id" x-model="ta" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                    <select id="pkl_ta" name="tahun_ajaran_id" x-model="ta" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                         @foreach ($tahunAjarans as $t)
                             <option value="{{ $t->id }}">{{ $t->nama }}</option>
                         @endforeach
@@ -104,7 +104,7 @@
                 </div>
                 <div>
                     <span class="block text-sm font-medium text-teks mb-1">Cakupan</span>
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 min-h-[44px]">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 min-h-10">
                         <label class="inline-flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="cakupan" value="kelas" x-model="cakupan"> Per kelas XII</label>
                         <label class="inline-flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="cakupan" value="jurusan" x-model="cakupan"> Per jurusan</label>
                         <label class="inline-flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="cakupan" value="semua" x-model="cakupan"> Semua jurusan</label>
@@ -112,7 +112,7 @@
                 </div>
                 <div x-show="cakupan === 'kelas'">
                     <label for="pkl_kelas" class="block text-sm font-medium text-teks mb-1">Kelas XII</label>
-                    <select id="pkl_kelas" name="kelas_id" x-model="kelasId" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                    <select id="pkl_kelas" name="kelas_id" x-model="kelasId" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                         <template x-if="kelasTersaring.length === 0">
                             <option value="">Belum ada kelas XII di TA terpilih</option>
                         </template>
@@ -123,14 +123,14 @@
                 </div>
                 <div x-show="cakupan === 'jurusan'" x-cloak>
                     <label for="pkl_jurusan" class="block text-sm font-medium text-teks mb-1">Jurusan</label>
-                    <select id="pkl_jurusan" name="jurusan_id" x-model="jurusanId" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                    <select id="pkl_jurusan" name="jurusan_id" x-model="jurusanId" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                         @foreach ($jurusans as $j)
                             <option value="{{ $j->id }}">{{ $j->kode }} — {{ $j->nama }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div x-show="cakupan === 'semua'" x-cloak class="flex items-end">
-                    <p class="w-full min-h-[44px] flex items-center rounded-[10px] border border-garis bg-kertas px-3 py-2 text-xs text-teks-redup">
+                    <p class="w-full min-h-10 flex items-center rounded-[8px] border border-garis bg-kertas px-3 py-2 text-xs text-teks-redup">
                         Mencakup seluruh siswa kelas XII aktif dari semua jurusan sekaligus.
                     </p>
                 </div>

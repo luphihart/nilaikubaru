@@ -14,12 +14,12 @@
         : 'bg-permukaan border-garis';
 @endphp
 
-<div {{ $attributes->merge(['class' => "rounded-[20px] border p-5 sm:p-6 transition-all duration-200 {$latar}"]) }}>
+<div {{ $attributes->merge(['class' => "rounded-[24px] border p-4 sm:p-6 transition-all duration-200 {$latar}"]) }}>
     <div class="flex flex-wrap items-center justify-between gap-2">
         <p class="text-sm font-medium text-teks-redup">{{ $judul }}</p>
         @if ($tigaBesar)
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-kunyit text-teks leading-none">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.2 3.68a1 1 0 00.95.69h3.87c.97 0 1.37 1.24.59 1.81l-3.13 2.27a1 1 0 00-.36 1.12l1.2 3.68c.3.92-.76 1.69-1.54 1.12l-3.13-2.27a1 1 0 00-1.18 0l-3.13 2.27c-.78.57-1.84-.2-1.54-1.12l1.2-3.68a1 1 0 00-.36-1.12L2.44 9.11c-.78-.57-.38-1.81.59-1.81H6.9a1 1 0 00.95-.69l1.2-3.68z"/></svg>
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-kunyit text-teks leading-none">
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.2 3.68a1 1 0 00.95.69h3.87c.97 0 1.37 1.24.59 1.81l-3.13 2.27a1 1 0 00-.36 1.12l1.2 3.68c.3.92-.76 1.69-1.54 1.12l-3.13-2.27a1 1 0 00-1.18 0l-3.13 2.27c-.78.57-1.84-.2-1.54-1.12l1.2-3.68a1 1 0 00-.36-1.12L2.44 9.11c-.78-.57-.38-1.81.59-1.81H6.9a1 1 0 00.95-.69l1.2-3.68z"/></svg>
                 <span>3 besar</span>
             </span>
         @elseif ($belumLengkap)
@@ -34,7 +34,7 @@
         </div>
     @else
         <div
-            class="mt-4 flex items-baseline gap-3.5"
+            class="mt-4 flex items-baseline gap-3"
             x-data="{
                 target: {{ (int) $peringkat }},
                 tampil: {{ (int) $peringkat }},
@@ -50,10 +50,10 @@
             }"
         >
             <div>
-                <div class="font-judul text-[52px] sm:text-[68px] leading-none font-bold text-tinta tabular-nums" x-text="tampil">
+                <div class="font-judul text-5xl sm:text-6xl leading-none font-bold text-tinta tabular-nums" x-text="tampil">
                     {{ $peringkat }}
                 </div>
-                <div class="mt-2.5 h-1 w-11 rounded-full bg-kunyit" aria-hidden="true"></div>
+                <div class="mt-2 h-1 w-12 rounded-full bg-kunyit" aria-hidden="true"></div>
             </div>
             <p class="text-sm sm:text-base text-teks-redup tabular-nums">
                 dari <span class="font-semibold text-teks">{{ $total }}</span> siswa
@@ -61,7 +61,7 @@
         </div>
 
         @if ($rataRata !== null || $selisih !== null)
-            <div class="mt-5 pt-3.5 border-t border-garis/80 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div class="mt-4 pt-4 border-t border-garis/80 flex flex-wrap items-center justify-between gap-2 text-sm">
                 @if ($rataRata !== null)
                     <span class="text-teks-redup tabular-nums">
                         Rata-rata <strong class="text-teks font-semibold">{{ number_format((float) $rataRata, 2, ',', '.') }}</strong>

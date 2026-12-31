@@ -17,10 +17,10 @@
             keterangan="Hubungi admin sekolah untuk menautkan akun Anda sebagai wali kelas pada menu Kelas."
         />
     @else
-        <form method="GET" action="{{ route('wali-kelas.nilai.index') }}" class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-[1fr_12rem_auto] items-end gap-3">
+        <form method="GET" action="{{ route('wali-kelas.nilai.index') }}" class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-[1fr_12rem_auto] items-end gap-3">
             <div class="w-full min-w-0">
                 <label for="wk_kelas" class="block text-xs font-medium text-teks-redup mb-1">Kelas ampu</label>
-                <select id="wk_kelas" name="kelas_id" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="wk_kelas" name="kelas_id" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     @foreach ($kelasDiampu as $k)
                         <option value="{{ $k->id }}" @selected($kelasTerpilih?->id === $k->id)>
                             {{ $k->nama }} ({{ $k->jurusan->kode }} · TA {{ $k->tahunAjaran->nama }})
@@ -30,7 +30,7 @@
             </div>
             <div class="w-full">
                 <label for="wk_sem" class="block text-xs font-medium text-teks-redup mb-1">Semester</label>
-                <select id="wk_sem" name="semester" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="wk_sem" name="semester" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     @foreach ($semesterTersedia as $s)
                         <option value="{{ $s }}" @selected($semester === $s)>Semester {{ $s }}</option>
                     @endforeach
@@ -84,7 +84,7 @@
                                             @if ($val !== null)
                                                 <span>{{ number_format((float) $val, 2, ',', '.') }}</span>
                                                 @if ($bawahKktp)
-                                                    <span class="block text-[11px] font-semibold text-bahaya">&lt; KKTP</span>
+                                                    <span class="block text-xs font-semibold text-bahaya">&lt; KKTP</span>
                                                 @endif
                                             @else
                                                 <span class="text-teks-redup">—</span>

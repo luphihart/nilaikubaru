@@ -20,21 +20,21 @@
             type="button"
             @click="menuBuka = true"
             aria-label="Buka menu navigasi"
-            class="min-h-[44px] min-w-[44px] -ml-2 inline-flex items-center justify-center rounded-[10px] hover:bg-tinta-gelap cursor-pointer shrink-0"
+            class="min-h-10 min-w-[44px] -ml-2 inline-flex items-center justify-center rounded-[8px] hover:bg-tinta-gelap cursor-pointer shrink-0"
         >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
         <span class="font-judul font-bold text-base truncate min-w-0">{{ $title }}</span>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
             <button
                 type="button"
                 @click="$dispatch('buka-cari-siswa')"
                 aria-label="Cari siswa cepat"
-                class="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-[10px] bg-white/10 hover:bg-white/20 cursor-pointer"
+                class="min-h-10 min-w-[40px] inline-flex items-center justify-center rounded-[8px] bg-white/10 hover:bg-white/20 cursor-pointer"
             >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
             </button>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-white/15 font-medium">Admin</span>
+            <span class="text-xs px-2 py-1 rounded-full bg-white/15 font-medium">Admin</span>
         </div>
     </header>
 
@@ -68,12 +68,12 @@
             x-transition:leave-end="-translate-x-full"
         >
             <div class="flex items-center justify-between h-14 px-4 bg-tinta text-white">
-                <div class="flex items-center gap-2.5">
-                    <div class="flex h-7 w-7 items-center justify-center rounded-[10px] bg-kunyit text-teks font-judul font-bold text-sm">N</div>
+                <div class="flex items-center gap-3">
+                    <div class="flex h-7 w-7 items-center justify-center rounded-[8px] bg-kunyit text-teks font-judul font-bold text-sm">N</div>
                     <span class="font-judul font-bold text-base">Nilaiku</span>
-                    <span class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/85 font-medium tabular-nums">v{{ config('app.version') }}</span>
+                    <span class="text-xs px-2 py-1 rounded-full bg-white/15 text-white/85 font-medium tabular-nums">v{{ config('app.version') }}</span>
                 </div>
-                <button type="button" @click="menuBuka = false" aria-label="Tutup menu" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] hover:bg-tinta-gelap cursor-pointer">
+                <button type="button" @click="menuBuka = false" aria-label="Tutup menu" class="min-h-10 min-w-[44px] inline-flex items-center justify-center rounded-[8px] hover:bg-tinta-gelap cursor-pointer">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                 </button>
             </div>
@@ -84,8 +84,8 @@
     <div class="lg:flex min-h-screen">
         {{-- Sidebar Laptop --}}
         <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-permukaan border-r border-garis">
-            <a href="{{ route('admin.beranda') }}" class="flex items-center gap-3 h-16 px-5 bg-tinta text-white">
-                <div class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-kunyit text-teks font-judul font-bold text-base shrink-0">N</div>
+            <a href="{{ route('admin.beranda') }}" class="flex items-center gap-3 h-16 px-6 bg-tinta text-white">
+                <div class="flex h-9 w-9 items-center justify-center rounded-[8px] bg-kunyit text-teks font-judul font-bold text-base shrink-0">N</div>
                 <div class="min-w-0">
                     <div class="font-judul font-bold leading-tight truncate">Nilaiku</div>
                     <div class="text-xs text-white/75 tabular-nums">Panel Admin · v{{ config('app.version') }}</div>
@@ -95,13 +95,13 @@
                 <button
                     type="button"
                     @click="$dispatch('buka-cari-siswa')"
-                    class="w-full min-h-[40px] px-3 rounded-[10px] border border-garis bg-kertas/80 hover:bg-kertas text-xs text-teks-redup flex items-center justify-between gap-2 transition cursor-pointer"
+                    class="w-full min-h-10 px-3 rounded-[8px] border border-garis bg-kertas/80 hover:bg-kertas text-xs text-teks-redup flex items-center justify-between gap-2 transition cursor-pointer"
                 >
                     <span class="inline-flex items-center gap-2 truncate">
                         <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
                         <span>Cari siswa...</span>
                     </span>
-                    <kbd class="px-1.5 py-0.5 rounded bg-permukaan border border-garis text-[10px] font-semibold text-teks-redup">Ctrl K</kbd>
+                    <kbd class="px-2 py-1 rounded bg-permukaan border border-garis text-xs font-semibold text-teks-redup">Ctrl K</kbd>
                 </button>
             </div>
             @include('components.layouts.partials.admin-nav')
@@ -109,7 +109,7 @@
 
         {{-- Konten utama --}}
         <main class="flex-1 min-w-0 w-full lg:pl-64">
-            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
                 <x-toast />
                 {{ $slot }}
             </div>

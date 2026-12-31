@@ -29,7 +29,7 @@
         <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
             <div>
                 <h1 class="font-judul text-2xl sm:text-3xl font-bold text-teks">Siswa</h1>
-                <p class="mt-1 text-sm text-teks-redup">Menambah siswa otomatis membuat akun login dengan username NIS dan kata sandi awal <code class="px-1.5 py-0.5 rounded bg-permukaan border border-garis">siswa123</code>.</p>
+                <p class="mt-1 text-sm text-teks-redup">Menambah siswa otomatis membuat akun login dengan username NIS dan kata sandi awal <code class="px-2 py-1 rounded bg-permukaan border border-garis">siswa123</code>.</p>
             </div>
             <div class="flex flex-wrap gap-2 w-full sm:w-auto">
                 <x-tombol type="button" jenis="sekunder" class="flex-1 sm:flex-none" @click="modalImpor = true">
@@ -44,7 +44,7 @@
 
         @if (session('import_siswa_errors'))
             @php $errSiswa = session('import_siswa_errors'); @endphp
-            <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-5 text-bahaya" role="alert">
+            <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-6 text-bahaya" role="alert">
                 <h2 class="font-judul text-base sm:text-lg font-bold flex items-center gap-2">
                     <svg class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path stroke-linecap="round" d="M7.5 7.5l5 5m0-5l-5 5"/></svg>
                     <span>Impor siswa dibatalkan. Tidak ada data yang disimpan.</span>
@@ -60,14 +60,14 @@
             </div>
         @endif
 
-        <form method="GET" action="{{ route('admin.siswa.index') }}" class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-3">
+        <form method="GET" action="{{ route('admin.siswa.index') }}" class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-3">
             <div class="w-full sm:col-span-2 lg:flex-1 lg:min-w-[220px]">
                 <label for="f_siswa_cari" class="block text-xs font-medium text-teks-redup mb-1">Cari nama / NIS / NISN</label>
-                <input id="f_siswa_cari" type="search" name="cari" value="{{ $cari }}" placeholder="Ketik nama atau NIS..." class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base sm:text-sm">
+                <input id="f_siswa_cari" type="search" name="cari" value="{{ $cari }}" placeholder="Ketik nama atau NIS..." class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base sm:text-sm">
             </div>
             <div class="w-full lg:w-44">
                 <label for="f_siswa_jur" class="block text-xs font-medium text-teks-redup mb-1">Jurusan</label>
-                <select id="f_siswa_jur" name="jurusan_id" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="f_siswa_jur" name="jurusan_id" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     <option value="">Semua jurusan</option>
                     @foreach ($jurusans as $j)
                         <option value="{{ $j->id }}" @selected(request('jurusan_id') == $j->id)>{{ $j->kode }} — {{ $j->nama }}</option>
@@ -76,7 +76,7 @@
             </div>
             <div class="w-full lg:w-36">
                 <label for="f_siswa_status" class="block text-xs font-medium text-teks-redup mb-1">Status</label>
-                <select id="f_siswa_status" name="status" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="f_siswa_status" name="status" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     <option value="">Semua status</option>
                     @foreach ($statusList as $st)
                         <option value="{{ $st->value }}" @selected(request('status') === $st->value)>{{ $st->label() }}</option>
@@ -100,18 +100,18 @@
                 {{-- Kartu Mobile --}}
                 <div class="md:hidden divide-y divide-garis">
                     @foreach ($siswas as $s)
-                        <div class="p-4 space-y-2.5">
+                        <div class="p-4 space-y-3">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0">
                                     <a href="{{ route('admin.cari-siswa.show', $s) }}" class="font-semibold text-sm text-teks hover:text-tinta hover:underline break-words">{{ $s->nama }}</a>
-                                    <p class="text-xs text-teks-redup tabular-nums mt-0.5">
+                                    <p class="text-xs text-teks-redup tabular-nums mt-1">
                                         NIS {{ $s->nis }} · {{ $s->jurusan->kode }} · Angkatan {{ $s->angkatan }}
                                     </p>
                                 </div>
                                 <x-badge-status :status="$s->status->value === 'aktif' ? 'aktif' : 'nonaktif'" :teks="$s->status->label()" />
                             </div>
                             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
-                                <a href="{{ route('admin.siswa.transkrip', $s) }}" class="min-h-[36px] px-3 inline-flex items-center rounded-[10px] border border-garis bg-kertas text-tinta hover:bg-garis/40">Transkrip PDF</a>
+                                <a href="{{ route('admin.siswa.transkrip', $s) }}" class="min-h-8 px-3 inline-flex items-center rounded-[8px] border border-garis bg-kertas text-tinta hover:bg-garis/40">Transkrip PDF</a>
                                 <button
                                     type="button"
                                     @click="bukaEdit({{ Js::from([
@@ -124,13 +124,13 @@
                                         'angkatan' => $s->angkatan,
                                         'status' => $s->status->value,
                                     ]) }})"
-                                    class="min-h-[36px] px-3 inline-flex items-center rounded-[10px] border border-garis bg-permukaan text-teks hover:bg-kertas cursor-pointer"
+                                    class="min-h-8 px-3 inline-flex items-center rounded-[8px] border border-garis bg-permukaan text-teks hover:bg-kertas cursor-pointer"
                                 >
                                     Ubah
                                 </button>
                                 <form method="POST" action="{{ route('admin.siswa.reset-password', $s) }}" class="inline" data-konfirmasi="Reset kata sandi {{ $s->nama }} ke siswa123?" data-konfirmasi-judul="Reset kata sandi siswa" data-konfirmasi-ya="Ya, reset sandi" data-konfirmasi-jenis="utama">
                                     @csrf
-                                    <button type="submit" class="min-h-[36px] px-2.5 inline-flex items-center text-tinta hover:underline cursor-pointer">Reset sandi</button>
+                                    <button type="submit" class="min-h-8 px-3 inline-flex items-center text-tinta hover:underline cursor-pointer">Reset sandi</button>
                                 </form>
                             </div>
                         </div>
@@ -199,34 +199,34 @@
         {{-- Modal Tambah Siswa --}}
         <div x-show="modalTambah" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-tambah-siswa">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalTambah = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between mb-4">
                     <h2 id="judul-tambah-siswa" class="font-judul text-lg font-semibold text-teks">Tambah siswa</h2>
-                    <button type="button" @click="modalTambah = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalTambah = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>
-                <form method="POST" action="{{ route('admin.siswa.store') }}" class="space-y-3.5">
+                <form method="POST" action="{{ route('admin.siswa.store') }}" class="space-y-4">
                     @csrf
                     <div>
                         <label for="nis" class="block text-sm font-medium text-teks mb-1">NIS (username login)</label>
-                        <input id="nis" name="nis" type="text" inputmode="numeric" value="{{ old('nis') }}" required maxlength="20" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="nis" name="nis" type="text" inputmode="numeric" value="{{ old('nis') }}" required maxlength="20" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('nis') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="nisn" class="block text-sm font-medium text-teks mb-1">NISN (opsional)</label>
-                        <input id="nisn" name="nisn" type="text" inputmode="numeric" value="{{ old('nisn') }}" maxlength="20" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="nisn" name="nisn" type="text" inputmode="numeric" value="{{ old('nisn') }}" maxlength="20" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('nisn') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="nama" class="block text-sm font-medium text-teks mb-1">Nama lengkap</label>
-                        <input id="nama" name="nama" type="text" value="{{ old('nama') }}" required maxlength="120" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="nama" name="nama" type="text" value="{{ old('nama') }}" required maxlength="120" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('nama') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="jenis_kelamin" class="block text-sm font-medium text-teks mb-1">Jenis kelamin</label>
-                            <select id="jenis_kelamin" name="jenis_kelamin" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                            <select id="jenis_kelamin" name="jenis_kelamin" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                                 <option value="">—</option>
                                 @foreach ($jenisKelaminList as $jk)
                                     <option value="{{ $jk->value }}" @selected(old('jenis_kelamin') === $jk->value)>{{ $jk->label() }}</option>
@@ -235,12 +235,12 @@
                         </div>
                         <div>
                             <label for="angkatan" class="block text-sm font-medium text-teks mb-1">Angkatan</label>
-                            <input id="angkatan" name="angkatan" type="number" inputmode="numeric" value="{{ old('angkatan', date('Y')) }}" required min="2000" max="2100" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                            <input id="angkatan" name="angkatan" type="number" inputmode="numeric" value="{{ old('angkatan', date('Y')) }}" required min="2000" max="2100" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         </div>
                     </div>
                     <div>
                         <label for="jurusan_id" class="block text-sm font-medium text-teks mb-1">Jurusan</label>
-                        <select id="jurusan_id" name="jurusan_id" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="jurusan_id" name="jurusan_id" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($jurusans as $j)
                                 <option value="{{ $j->id }}" @selected(old('jurusan_id') == $j->id)>{{ $j->kode }} — {{ $j->nama }}</option>
                             @endforeach
@@ -248,7 +248,7 @@
                     </div>
                     <div>
                         <label for="status" class="block text-sm font-medium text-teks mb-1">Status</label>
-                        <select id="status" name="status" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="status" name="status" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($statusList as $st)
                                 <option value="{{ $st->value }}" @selected(old('status', 'aktif') === $st->value)>{{ $st->label() }}</option>
                             @endforeach
@@ -265,10 +265,10 @@
         {{-- Modal Impor Siswa --}}
         <div x-show="modalImpor" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-impor-siswa">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalImpor = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl">
                 <div class="flex items-center justify-between mb-2">
                     <h2 id="judul-impor-siswa" class="font-judul text-lg font-semibold text-teks">Impor siswa dari Excel</h2>
-                    <button type="button" @click="modalImpor = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalImpor = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>
@@ -296,32 +296,32 @@
         {{-- Modal Ubah Siswa --}}
         <div x-show="modalEdit" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-edit-siswa">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalEdit = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between mb-4">
                     <h2 id="judul-edit-siswa" class="font-judul text-lg font-semibold text-teks">Ubah data siswa</h2>
-                    <button type="button" @click="modalEdit = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalEdit = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>
-                <form method="POST" :action="editAction" class="space-y-3.5">
+                <form method="POST" :action="editAction" class="space-y-4">
                     @csrf
                     @method('PUT')
                     <div>
                         <label for="edit_nis" class="block text-sm font-medium text-teks mb-1">NIS (username login)</label>
-                        <input id="edit_nis" name="nis" type="text" x-model="editNis" required maxlength="20" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="edit_nis" name="nis" type="text" x-model="editNis" required maxlength="20" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                     </div>
                     <div>
                         <label for="edit_nisn" class="block text-sm font-medium text-teks mb-1">NISN (opsional)</label>
-                        <input id="edit_nisn" name="nisn" type="text" x-model="editNisn" maxlength="20" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="edit_nisn" name="nisn" type="text" x-model="editNisn" maxlength="20" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                     </div>
                     <div>
                         <label for="edit_nama" class="block text-sm font-medium text-teks mb-1">Nama lengkap</label>
-                        <input id="edit_nama" name="nama" type="text" x-model="editNama" required maxlength="120" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="edit_nama" name="nama" type="text" x-model="editNama" required maxlength="120" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="edit_jk" class="block text-sm font-medium text-teks mb-1">Jenis kelamin</label>
-                            <select id="edit_jk" name="jenis_kelamin" x-model="editJk" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                            <select id="edit_jk" name="jenis_kelamin" x-model="editJk" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                                 <option value="">—</option>
                                 @foreach ($jenisKelaminList as $jk)
                                     <option value="{{ $jk->value }}">{{ $jk->label() }}</option>
@@ -330,12 +330,12 @@
                         </div>
                         <div>
                             <label for="edit_angkatan" class="block text-sm font-medium text-teks mb-1">Angkatan</label>
-                            <input id="edit_angkatan" name="angkatan" type="number" x-model="editAngkatan" required min="2000" max="2100" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                            <input id="edit_angkatan" name="angkatan" type="number" x-model="editAngkatan" required min="2000" max="2100" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         </div>
                     </div>
                     <div>
                         <label for="edit_jurusan" class="block text-sm font-medium text-teks mb-1">Jurusan</label>
-                        <select id="edit_jurusan" name="jurusan_id" x-model="editJurusan" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="edit_jurusan" name="jurusan_id" x-model="editJurusan" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($jurusans as $j)
                                 <option value="{{ $j->id }}">{{ $j->kode }} — {{ $j->nama }}</option>
                             @endforeach
@@ -343,7 +343,7 @@
                     </div>
                     <div>
                         <label for="edit_status" class="block text-sm font-medium text-teks mb-1">Status</label>
-                        <select id="edit_status" name="status" x-model="editStatus" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="edit_status" name="status" x-model="editStatus" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($statusList as $st)
                                 <option value="{{ $st->value }}">{{ $st->label() }}</option>
                             @endforeach

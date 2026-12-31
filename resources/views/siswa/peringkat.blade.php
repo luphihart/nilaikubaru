@@ -1,5 +1,5 @@
 <x-layouts.siswa title="Peringkat">
-    <div class="mb-5">
+    <div class="mb-6">
         <h1 class="font-judul text-2xl sm:text-3xl font-bold text-teks">
             {{ $modeRekap ? 'Rekap peringkat semester 1–5' : 'Peringkat semester' }}
         </h1>
@@ -16,12 +16,12 @@
             keterangan="Peringkat otomatis dihitung setelah admin mengimpor nilai semester."
         />
     @else
-        <div class="mb-5 flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1">
+        <div class="mb-6 flex gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1">
             @for ($s = 1; $s <= 5; $s++)
                 @php $ada = $semuaRanking->firstWhere('semester', $s) !== null; @endphp
                 <a
                     href="{{ route('siswa.peringkat.index', ['semester' => $s]) }}"
-                    class="shrink-0 min-h-[44px] px-4 inline-flex items-center justify-center rounded-full text-sm font-medium transition {{ ! $modeRekap && $semesterTerpilih === $s ? 'bg-tinta text-white font-semibold' : ($ada ? 'bg-permukaan border border-garis text-teks hover:bg-kertas' : 'bg-kertas border border-garis text-teks-redup') }}"
+                    class="shrink-0 min-h-10 px-4 inline-flex items-center justify-center rounded-full text-sm font-medium transition {{ ! $modeRekap && $semesterTerpilih === $s ? 'bg-tinta text-white font-semibold' : ($ada ? 'bg-permukaan border border-garis text-teks hover:bg-kertas' : 'bg-kertas border border-garis text-teks-redup') }}"
                 >
                     Sem {{ $s }}
                 </a>
@@ -29,7 +29,7 @@
             @if ($rankingSnbp)
                 <a
                     href="{{ route('siswa.peringkat.index', ['semester' => 'rekap']) }}"
-                    class="shrink-0 min-h-[44px] px-4 inline-flex items-center justify-center rounded-full text-sm font-semibold transition {{ $modeRekap ? 'bg-tinta text-white' : 'bg-permukaan border border-tinta/30 text-tinta hover:bg-tinta/5' }}"
+                    class="shrink-0 min-h-10 px-4 inline-flex items-center justify-center rounded-full text-sm font-semibold transition {{ $modeRekap ? 'bg-tinta text-white' : 'bg-permukaan border border-tinta/30 text-tinta hover:bg-tinta/5' }}"
                 >
                     Rekap 1–5
                 </a>
@@ -46,7 +46,7 @@
                     :belumLengkap="! $rankingSnbp->is_lengkap"
                 />
 
-                <div class="rounded-[20px] border border-garis bg-permukaan p-5 sm:p-6 flex flex-col justify-between">
+                <div class="rounded-[24px] border border-garis bg-permukaan p-4 sm:p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <p class="text-sm font-medium text-teks-redup">Rincian rata-rata semester 1–5</p>
@@ -63,11 +63,11 @@
                             @endif
                         </p>
 
-                        <div class="mt-4 grid grid-cols-5 gap-1.5">
+                        <div class="mt-4 grid grid-cols-5 gap-2">
                             @for ($s = 1; $s <= 5; $s++)
                                 @php $nilaiSem = $rankingSnbp->{'rata_sem'.$s}; @endphp
-                                <div class="rounded-[10px] border border-garis bg-kertas/60 px-1.5 py-2.5 text-center">
-                                    <div class="text-[11px] font-medium text-teks-redup">Sem {{ $s }}</div>
+                                <div class="rounded-[8px] border border-garis bg-kertas/60 px-2 py-3 text-center">
+                                    <div class="text-xs font-medium text-teks-redup">Sem {{ $s }}</div>
                                     <div class="mt-1 font-judul text-xs sm:text-sm font-bold text-teks tabular-nums">
                                         {{ $nilaiSem !== null ? number_format((float) $nilaiSem, 2, ',', '.') : '—' }}
                                     </div>
@@ -76,7 +76,7 @@
                         </div>
                     </div>
 
-                    <div class="mt-5 pt-3.5 border-t border-garis/80 flex items-center justify-between gap-2">
+                    <div class="mt-6 pt-4 border-t border-garis/80 flex items-center justify-between gap-2">
                         <span class="text-xs text-teks-redup">Digunakan sebagai dasar pemeringkatan SNBP</span>
                         <a href="{{ route('siswa.snbp.index') }}" class="inline-flex items-center gap-1 text-xs font-semibold text-tinta hover:underline shrink-0">
                             <span>Menu SNBP</span>
@@ -137,7 +137,7 @@
                 $areaPoints = "{$firstCoord['x']},".($h - $padY)." {$polyline} {$lastCoord['x']},".($h - $padY);
                 $midY = round($padY + ($h - 2 * $padY) / 2, 1);
             @endphp
-            <div class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 sm:p-5">
+            <div class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h2 class="font-judul text-base sm:text-lg font-semibold text-teks">Perkembangan rata-rata antar semester</h2>
                     @if (! $modeRekap && $semesterTerpilih)
@@ -191,7 +191,7 @@
         @endif
 
         <div class="rounded-[16px] border border-garis bg-permukaan overflow-hidden">
-            <div class="px-5 py-4 border-b border-garis">
+            <div class="px-6 py-4 border-b border-garis">
                 <h2 class="font-judul text-lg font-semibold text-teks">Ringkasan antar semester</h2>
             </div>
             <div class="overflow-x-auto">

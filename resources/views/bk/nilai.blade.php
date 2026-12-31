@@ -7,7 +7,7 @@
     <form method="GET" action="{{ route('bk.nilai.index') }}" class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-3">
         <div class="w-full lg:w-40">
             <label for="bk_ta" class="block text-xs font-medium text-teks-redup mb-1">Tahun ajaran</label>
-            <select id="bk_ta" name="tahun_ajaran_id" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+            <select id="bk_ta" name="tahun_ajaran_id" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                 @foreach ($tahunAjarans as $t)
                     <option value="{{ $t->id }}" @selected($taTerpilih == $t->id)>{{ $t->nama }}</option>
                 @endforeach
@@ -15,7 +15,7 @@
         </div>
         <div class="w-full lg:w-40">
             <label for="bk_sem" class="block text-xs font-medium text-teks-redup mb-1">Semester</label>
-            <select id="bk_sem" name="semester" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+            <select id="bk_sem" name="semester" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                 @for ($s = 1; $s <= 5; $s++)
                     <option value="{{ $s }}" @selected($semester === $s)>Semester {{ $s }}</option>
                 @endfor
@@ -23,7 +23,7 @@
         </div>
         <div class="w-full sm:col-span-2 lg:flex-1 lg:min-w-[180px]">
             <label for="bk_kelas" class="block text-xs font-medium text-teks-redup mb-1">Kelas</label>
-            <select id="bk_kelas" name="kelas_id" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+            <select id="bk_kelas" name="kelas_id" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                 @forelse ($kelasList as $k)
                     <option value="{{ $k->id }}" @selected($kelasTerpilih?->id === $k->id)>{{ $k->nama }}</option>
                 @empty
@@ -90,7 +90,7 @@
                                         @if ($val !== null)
                                             <span>{{ number_format((float) $val, 2, ',', '.') }}</span>
                                             @if ($bawahKktp)
-                                                <span class="block text-[11px] font-semibold text-bahaya">&lt; KKTP</span>
+                                                <span class="block text-xs font-semibold text-bahaya">&lt; KKTP</span>
                                             @endif
                                         @else
                                             <span class="text-teks-redup">—</span>

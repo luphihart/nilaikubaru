@@ -43,7 +43,7 @@
 
         @if (session('import_kelas_errors'))
             @php $errKelas = session('import_kelas_errors'); @endphp
-            <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-5 text-bahaya" role="alert">
+            <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-6 text-bahaya" role="alert">
                 <h2 class="font-judul text-base sm:text-lg font-bold flex items-center gap-2">
                     <svg class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path stroke-linecap="round" d="M7.5 7.5l5 5m0-5l-5 5"/></svg>
                     <span>Impor kelas dibatalkan. Tidak ada data yang disimpan.</span>
@@ -56,10 +56,10 @@
             </div>
         @endif
 
-        <form method="GET" action="{{ route('admin.kelas.index') }}" class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-3">
+        <form method="GET" action="{{ route('admin.kelas.index') }}" class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end gap-3">
             <div class="w-full lg:w-44">
                 <label for="f_kelas_ta" class="block text-xs font-medium text-teks-redup mb-1">Tahun ajaran</label>
-                <select id="f_kelas_ta" name="tahun_ajaran_id" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="f_kelas_ta" name="tahun_ajaran_id" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     @foreach ($tahunAjarans as $ta)
                         <option value="{{ $ta->id }}" @selected($taTerpilih == $ta->id)>{{ $ta->nama }}</option>
                     @endforeach
@@ -67,7 +67,7 @@
             </div>
             <div class="w-full lg:flex-1 lg:min-w-[160px]">
                 <label for="f_kelas_jur" class="block text-xs font-medium text-teks-redup mb-1">Jurusan</label>
-                <select id="f_kelas_jur" name="jurusan_id" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="f_kelas_jur" name="jurusan_id" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     <option value="">Semua jurusan</option>
                     @foreach ($jurusans as $j)
                         <option value="{{ $j->id }}" @selected(request('jurusan_id') == $j->id)>{{ $j->kode }} — {{ $j->nama }}</option>
@@ -76,7 +76,7 @@
             </div>
             <div class="w-full lg:w-36">
                 <label for="f_kelas_tingkat" class="block text-xs font-medium text-teks-redup mb-1">Tingkat</label>
-                <select id="f_kelas_tingkat" name="tingkat" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="f_kelas_tingkat" name="tingkat" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     <option value="">Semua</option>
                     <option value="10" @selected(request('tingkat') == 10)>Kelas X (10)</option>
                     <option value="11" @selected(request('tingkat') == 11)>Kelas XI (11)</option>
@@ -155,10 +155,10 @@
         {{-- Modal Tambah Kelas --}}
         <div x-show="modalTambah" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-tambah-kelas">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalTambah = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between mb-4">
                     <h2 id="judul-tambah-kelas" class="font-judul text-lg font-semibold text-teks">Tambah kelas</h2>
-                    <button type="button" @click="modalTambah = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalTambah = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>
@@ -166,7 +166,7 @@
                     @csrf
                     <div>
                         <label for="tahun_ajaran_id" class="block text-sm font-medium text-teks mb-1">Tahun ajaran</label>
-                        <select id="tahun_ajaran_id" name="tahun_ajaran_id" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="tahun_ajaran_id" name="tahun_ajaran_id" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($tahunAjarans as $ta)
                                 <option value="{{ $ta->id }}" @selected(old('tahun_ajaran_id', $taTerpilih) == $ta->id)>{{ $ta->nama }}</option>
                             @endforeach
@@ -174,7 +174,7 @@
                     </div>
                     <div>
                         <label for="jurusan_id" class="block text-sm font-medium text-teks mb-1">Jurusan</label>
-                        <select id="jurusan_id" name="jurusan_id" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="jurusan_id" name="jurusan_id" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($jurusans as $j)
                                 <option value="{{ $j->id }}" @selected(old('jurusan_id') == $j->id)>{{ $j->kode }} — {{ $j->nama }}</option>
                             @endforeach
@@ -182,7 +182,7 @@
                     </div>
                     <div>
                         <label for="tingkat" class="block text-sm font-medium text-teks mb-1">Tingkat</label>
-                        <select id="tingkat" name="tingkat" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="tingkat" name="tingkat" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             <option value="10" @selected(old('tingkat') == 10)>Kelas X (10)</option>
                             <option value="11" @selected(old('tingkat') == 11)>Kelas XI (11)</option>
                             <option value="12" @selected(old('tingkat') == 12)>Kelas XII (12)</option>
@@ -190,12 +190,12 @@
                     </div>
                     <div>
                         <label for="nama" class="block text-sm font-medium text-teks mb-1">Nama kelas</label>
-                        <input id="nama" name="nama" type="text" value="{{ old('nama') }}" required maxlength="30" placeholder="Mis. X TKJ 1" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="nama" name="nama" type="text" value="{{ old('nama') }}" required maxlength="30" placeholder="Mis. X TKJ 1" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                         @error('nama') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label for="wali_kelas_user_id" class="block text-sm font-medium text-teks mb-1">Akun wali kelas (opsional)</label>
-                        <select id="wali_kelas_user_id" name="wali_kelas_user_id" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="wali_kelas_user_id" name="wali_kelas_user_id" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             <option value="">— Belum ditautkan —</option>
                             @foreach ($waliKelasUsers as $wk)
                                 <option value="{{ $wk->id }}" @selected(old('wali_kelas_user_id') == $wk->id)>{{ $wk->name }} ({{ $wk->username }})</option>
@@ -204,7 +204,7 @@
                     </div>
                     <div>
                         <label for="wali_kelas" class="block text-sm font-medium text-teks mb-1">Nama wali kelas (opsional)</label>
-                        <input id="wali_kelas" name="wali_kelas" type="text" value="{{ old('wali_kelas') }}" maxlength="120" placeholder="Otomatis terisi jika akun dipilih" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="wali_kelas" name="wali_kelas" type="text" value="{{ old('wali_kelas') }}" maxlength="120" placeholder="Otomatis terisi jika akun dipilih" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                     </div>
                     <div class="pt-2 flex items-center justify-end gap-2">
                         <x-tombol type="button" jenis="sekunder" @click="modalTambah = false">Batal</x-tombol>
@@ -217,10 +217,10 @@
         {{-- Modal Impor Kelas --}}
         <div x-show="modalImpor" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-impor-kelas">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalImpor = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl">
                 <div class="flex items-center justify-between mb-2">
                     <h2 id="judul-impor-kelas" class="font-judul text-lg font-semibold text-teks">Impor kelas dari Excel</h2>
-                    <button type="button" @click="modalImpor = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalImpor = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>
@@ -229,7 +229,7 @@
                     @csrf
                     <div>
                         <label for="impor_ta" class="block text-sm font-medium text-teks mb-1">Tahun ajaran</label>
-                        <select id="impor_ta" name="tahun_ajaran_id" x-model="taImpor" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="impor_ta" name="tahun_ajaran_id" x-model="taImpor" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($tahunAjarans as $ta)
                                 <option value="{{ $ta->id }}">{{ $ta->nama }}</option>
                             @endforeach
@@ -256,10 +256,10 @@
         {{-- Modal Ubah Kelas --}}
         <div x-show="modalEdit" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="judul-edit-kelas">
             <div class="fixed inset-0 bg-teks/45 backdrop-blur-[2px]" @click="modalEdit = false"></div>
-            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
                 <div class="flex items-center justify-between mb-4">
                     <h2 id="judul-edit-kelas" class="font-judul text-lg font-semibold text-teks">Ubah data kelas</h2>
-                    <button type="button" @click="modalEdit = false" aria-label="Tutup dialog" class="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[10px] text-teks-redup hover:bg-kertas cursor-pointer">
+                    <button type="button" @click="modalEdit = false" aria-label="Tutup dialog" class="min-h-10 min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-[8px] text-teks-redup hover:bg-kertas cursor-pointer">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                     </button>
                 </div>
@@ -268,7 +268,7 @@
                     @method('PUT')
                     <div>
                         <label for="edit_tahun_ajaran_id" class="block text-sm font-medium text-teks mb-1">Tahun ajaran</label>
-                        <select id="edit_tahun_ajaran_id" name="tahun_ajaran_id" x-model="editTa" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="edit_tahun_ajaran_id" name="tahun_ajaran_id" x-model="editTa" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($tahunAjarans as $ta)
                                 <option value="{{ $ta->id }}">{{ $ta->nama }}</option>
                             @endforeach
@@ -276,7 +276,7 @@
                     </div>
                     <div>
                         <label for="edit_jurusan_id" class="block text-sm font-medium text-teks mb-1">Jurusan</label>
-                        <select id="edit_jurusan_id" name="jurusan_id" x-model="editJurusan" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="edit_jurusan_id" name="jurusan_id" x-model="editJurusan" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($jurusans as $j)
                                 <option value="{{ $j->id }}">{{ $j->kode }} — {{ $j->nama }}</option>
                             @endforeach
@@ -284,7 +284,7 @@
                     </div>
                     <div>
                         <label for="edit_tingkat" class="block text-sm font-medium text-teks mb-1">Tingkat</label>
-                        <select id="edit_tingkat" name="tingkat" x-model="editTingkat" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="edit_tingkat" name="tingkat" x-model="editTingkat" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             <option value="10">Kelas X (10)</option>
                             <option value="11">Kelas XI (11)</option>
                             <option value="12">Kelas XII (12)</option>
@@ -292,11 +292,11 @@
                     </div>
                     <div>
                         <label for="edit_nama" class="block text-sm font-medium text-teks mb-1">Nama kelas</label>
-                        <input id="edit_nama" name="nama" type="text" x-model="editNama" required maxlength="30" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="edit_nama" name="nama" type="text" x-model="editNama" required maxlength="30" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                     </div>
                     <div>
                         <label for="edit_wali_kelas_user_id" class="block text-sm font-medium text-teks mb-1">Akun wali kelas (opsional)</label>
-                        <select id="edit_wali_kelas_user_id" name="wali_kelas_user_id" x-model="editWaliUserId" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="edit_wali_kelas_user_id" name="wali_kelas_user_id" x-model="editWaliUserId" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             <option value="">— Belum ditautkan —</option>
                             @foreach ($waliKelasUsers as $wk)
                                 <option value="{{ $wk->id }}">{{ $wk->name }} ({{ $wk->username }})</option>
@@ -305,7 +305,7 @@
                     </div>
                     <div>
                         <label for="edit_wali_kelas" class="block text-sm font-medium text-teks mb-1">Nama wali kelas (opsional)</label>
-                        <input id="edit_wali_kelas" name="wali_kelas" type="text" x-model="editWali" maxlength="120" class="w-full min-h-[44px] rounded-[10px] border border-garis px-3 text-base">
+                        <input id="edit_wali_kelas" name="wali_kelas" type="text" x-model="editWali" maxlength="120" class="w-full min-h-10 rounded-[8px] border border-garis px-3 text-base">
                     </div>
                     <div class="pt-2 flex items-center justify-end gap-2">
                         <x-tombol type="button" jenis="sekunder" @click="modalEdit = false">Batal</x-tombol>

@@ -10,10 +10,10 @@
             keterangan="Pemantauan pendaftaran eligible SNBP tersedia bagi wali kelas tingkat XII."
         />
     @else
-        <form method="GET" action="{{ route('wali-kelas.eligible.index') }}" class="mb-5 rounded-[16px] border border-garis bg-permukaan p-4 flex flex-wrap items-end gap-3">
+        <form method="GET" action="{{ route('wali-kelas.eligible.index') }}" class="mb-6 rounded-[16px] border border-garis bg-permukaan p-4 flex flex-wrap items-end gap-3">
             <div class="flex-1 min-w-[220px]">
                 <label for="wk_el_kelas" class="block text-xs font-medium text-teks-redup mb-1">Kelas XII ampu</label>
-                <select id="wk_el_kelas" name="kelas_id" onchange="this.form.submit()" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
+                <select id="wk_el_kelas" name="kelas_id" onchange="this.form.submit()" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base sm:text-sm">
                     @foreach ($kelasXiiDiampu as $k)
                         <option value="{{ $k->id }}" @selected($kelasTerpilih?->id === $k->id)>
                             {{ $k->nama }} ({{ $k->jurusan->kode }} · TA {{ $k->tahunAjaran->nama }})
@@ -34,7 +34,7 @@
                 $jumlahCadangan = $daftarKelas->filter(fn ($r) => $r['status']->value === 'cadangan')->count();
             @endphp
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                 <div class="rounded-[16px] border border-garis bg-permukaan p-4">
                     <p class="text-xs text-teks-redup">Siswa di {{ $kelasTerpilih->nama }}</p>
                     <p class="mt-1 font-judul text-2xl font-bold text-tinta tabular-nums">{{ $totalSiswaKelas }}</p>
@@ -54,7 +54,7 @@
             </div>
 
             <div class="rounded-[16px] border border-garis bg-permukaan overflow-hidden">
-                <div class="px-5 py-4 border-b border-garis flex flex-wrap items-center justify-between gap-2">
+                <div class="px-6 py-4 border-b border-garis flex flex-wrap items-center justify-between gap-2">
                     <p class="text-sm text-teks-redup">
                         Periode: <strong class="text-teks">{{ $setting->status->label() }}</strong> ·
                         Kuota jurusan {{ $kelasTerpilih->jurusan->kode }}: <strong class="text-teks tabular-nums">{{ $kuotaJurusan }}</strong> siswa
@@ -77,17 +77,17 @@
                                     <x-badge-status :status="$row['status']->value" :teks="$row['status']->label()" />
                                 </div>
                                 <div class="mt-3 grid grid-cols-3 gap-2">
-                                    <div class="rounded-[10px] bg-kertas/50 border border-garis/60 px-2 py-2 text-center">
-                                        <div class="text-[11px] text-teks-redup">Rata 1–5</div>
+                                    <div class="rounded-[8px] bg-kertas/50 border border-garis/60 px-2 py-2 text-center">
+                                        <div class="text-xs text-teks-redup">Rata 1–5</div>
                                         <div class="text-xs font-semibold text-teks tabular-nums mt-1">{{ number_format($row['rata_rata_snbp'], 2, ',', '.') }}</div>
                                     </div>
-                                    <div class="rounded-[10px] bg-kertas/50 border border-garis/60 px-2 py-2 text-center">
-                                        <div class="text-[11px] text-teks-redup">Poin</div>
+                                    <div class="rounded-[8px] bg-kertas/50 border border-garis/60 px-2 py-2 text-center">
+                                        <div class="text-xs text-teks-redup">Poin</div>
                                         <div class="text-xs font-semibold tabular-nums mt-1 {{ $row['poin_prestasi'] > 0 ? 'text-sukses' : 'text-teks-redup' }}">{{ $row['poin_prestasi'] > 0 ? '+'.number_format($row['poin_prestasi'], 2, ',', '.') : '0' }}</div>
                                     </div>
-                                    <div class="rounded-[10px] bg-kertas/80 border border-garis/70 px-2 py-2 text-center">
-                                        <div class="text-[11px] text-teks-redup">Skor akhir</div>
-                                        <div class="font-judul text-sm font-bold text-tinta tabular-nums mt-0.5">{{ number_format($row['skor_akhir'], 2, ',', '.') }}</div>
+                                    <div class="rounded-[8px] bg-kertas/80 border border-garis/70 px-2 py-2 text-center">
+                                        <div class="text-xs text-teks-redup">Skor akhir</div>
+                                        <div class="font-judul text-sm font-bold text-tinta tabular-nums mt-1">{{ number_format($row['skor_akhir'], 2, ',', '.') }}</div>
                                     </div>
                                 </div>
                             </div>

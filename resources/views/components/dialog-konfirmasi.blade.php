@@ -51,7 +51,7 @@
     ></div>
 
     <div
-        class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6 shadow-2xl"
+        class="relative z-10 w-full max-w-md rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6 shadow-2xl"
         x-show="buka"
         x-transition:enter="transition ease-out duration-200"
         x-transition:enter-start="opacity-0 scale-95 translate-y-2"
@@ -62,7 +62,7 @@
     >
         <div class="flex items-start gap-3">
             <span
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px]"
                 :class="jenis === 'bahaya' ? 'bg-bahaya-lembut text-bahaya' : 'bg-tinta/10 text-tinta'"
             >
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -71,7 +71,7 @@
             </span>
             <div class="min-w-0 flex-1">
                 <h2 id="judul-dialog-konfirmasi" class="font-judul text-lg font-semibold text-teks" x-text="judul"></h2>
-                <p class="mt-1.5 text-sm text-teks-redup leading-relaxed" x-text="pesan"></p>
+                <p class="mt-2 text-sm text-teks-redup leading-relaxed" x-text="pesan"></p>
             </div>
         </div>
 
@@ -82,7 +82,7 @@
             <button
                 type="button"
                 @click="lanjutkan()"
-                class="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[42px] px-4 py-2.5 text-sm sm:text-base font-medium rounded-[10px] text-white shadow-xs transition-all duration-150 cursor-pointer active:scale-[0.98] w-full sm:w-auto"
+                class="inline-flex items-center justify-center gap-2 min-h-10 sm:min-h-10 px-4 py-3 text-sm sm:text-base font-medium rounded-[8px] text-white shadow-xs transition-all duration-150 cursor-pointer active:scale-[0.98] w-full sm:w-auto"
                 :class="jenis === 'bahaya' ? 'bg-bahaya hover:bg-bahaya/90' : 'bg-tinta hover:bg-tinta-gelap'"
                 x-text="labelYa"
             ></button>

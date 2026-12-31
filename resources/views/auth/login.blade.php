@@ -1,47 +1,47 @@
 <x-layouts.guest title="Masuk" :wide="true">
-    <div class="rounded-[20px] border border-garis/90 bg-permukaan overflow-hidden grid lg:grid-cols-12 shadow-lg">
+    <div class="rounded-[24px] border border-garis/90 bg-permukaan overflow-hidden grid lg:grid-cols-12 shadow-lg">
         {{-- Panel Kiri: Identitas & Ringkasan (tampil penuh di desktop, ringkas di HP) --}}
-        <div class="lg:col-span-5 bg-tinta text-white pola-grid-tinta p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
+        <div class="lg:col-span-5 bg-tinta text-white pola-grid-tinta p-6 sm:p-8 lg:p-8 flex flex-col justify-between">
             <div>
                 <div class="flex items-center gap-3">
                     @if ($pengaturanSekolah->logoUrl())
-                        <img src="{{ $pengaturanSekolah->logoUrl() }}" alt="Logo {{ $pengaturanSekolah->nama_sekolah }}" class="h-11 w-11 rounded-[10px] bg-white p-1 object-contain shrink-0">
+                        <img src="{{ $pengaturanSekolah->logoUrl() }}" alt="Logo {{ $pengaturanSekolah->nama_sekolah }}" class="h-11 w-11 rounded-[8px] bg-white p-1 object-contain shrink-0">
                     @else
-                        <div class="flex h-11 w-11 items-center justify-center rounded-[10px] bg-kunyit text-teks font-judul text-xl font-bold shrink-0">
+                        <div class="flex h-11 w-11 items-center justify-center rounded-[8px] bg-kunyit text-teks font-judul text-xl font-bold shrink-0">
                             N
                         </div>
                     @endif
                     <div class="min-w-0">
                         <p class="font-judul text-lg font-bold leading-tight">Nilaiku</p>
-                        <p class="text-xs text-white/85 font-medium leading-tight mt-0.5">{{ $pengaturanSekolah->nama_sekolah }}</p>
+                        <p class="text-xs text-white/85 font-medium leading-tight mt-1">{{ $pengaturanSekolah->nama_sekolah }}</p>
                     </div>
                 </div>
 
-                <div class="mt-6 lg:mt-10">
+                <div class="mt-6 lg:mt-8">
                     <div class="h-1 w-10 rounded-full bg-kunyit mb-4" aria-hidden="true"></div>
-                    <h2 class="font-judul text-2xl sm:text-[26px] font-bold leading-snug">
+                    <h2 class="font-judul text-2xl sm:text-2xl font-bold leading-snug">
                         Papan nilai &amp; peringkat yang transparan.
                     </h2>
-                    <p class="mt-2.5 text-sm text-white/80 leading-relaxed">
+                    <p class="mt-3 text-sm text-white/80 leading-relaxed">
                         Pantau perkembangan nilai semester 1–6, posisi peringkat kelas dan jurusan, serta pendaftaran eligible SNBP secara mandiri.
                     </p>
                 </div>
             </div>
 
-            <ul class="hidden lg:block mt-10 space-y-3 pt-6 border-t border-white/15 text-sm text-white/85">
-                <li class="flex items-center gap-2.5">
+            <ul class="hidden lg:block mt-8 space-y-3 pt-6 border-t border-white/15 text-sm text-white/85">
+                <li class="flex items-center gap-3">
                     <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-kunyit">
                         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10.5l3.5 3.5L15 7"/></svg>
                     </span>
                     <span>Nilai mapel semester 1–5 &amp; nilai PKL</span>
                 </li>
-                <li class="flex items-center gap-2.5">
+                <li class="flex items-center gap-3">
                     <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-kunyit">
                         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10.5l3.5 3.5L15 7"/></svg>
                     </span>
                     <span>Peringkat kelas &amp; paralel jurusan otomatis</span>
                 </li>
-                <li class="flex items-center gap-2.5">
+                <li class="flex items-center gap-3">
                     <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-kunyit">
                         <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10.5l3.5 3.5L15 7"/></svg>
                     </span>
@@ -51,7 +51,7 @@
         </div>
 
         {{-- Panel Kanan: Formulir Masuk --}}
-        <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+        <div class="lg:col-span-7 p-6 sm:p-8 lg:p-8 flex flex-col justify-center">
             <div class="mb-6">
                 <h1 class="font-judul text-2xl sm:text-3xl font-bold text-teks">Masuk ke akun</h1>
                 <p class="mt-1 text-sm text-teks-redup">Masukkan username dan kata sandi Anda untuk melanjutkan.</p>
@@ -63,7 +63,7 @@
                 @csrf
 
                 <div>
-                    <label for="username" class="block text-sm font-medium text-teks mb-1.5">Username</label>
+                    <label for="username" class="block text-sm font-medium text-teks mb-2">Username</label>
                     <input
                         id="username"
                         name="username"
@@ -73,15 +73,15 @@
                         autofocus
                         autocomplete="username"
                         placeholder="Masukkan NIS atau username"
-                        class="w-full min-h-[48px] rounded-[10px] border border-garis bg-permukaan px-3.5 text-base text-teks placeholder:text-teks-redup/60"
+                        class="w-full min-h-12 rounded-[8px] border border-garis bg-permukaan px-4 text-base text-teks placeholder:text-teks-redup/60"
                     >
                     @error('username')
-                        <p class="mt-1.5 text-sm text-bahaya">{{ $message }}</p>
+                        <p class="mt-2 text-sm text-bahaya">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <div x-data="{ lihat: false }">
-                    <label for="password" class="block text-sm font-medium text-teks mb-1.5">Kata sandi</label>
+                    <label for="password" class="block text-sm font-medium text-teks mb-2">Kata sandi</label>
                     <div class="relative">
                         <input
                             id="password"
@@ -90,7 +90,7 @@
                             required
                             autocomplete="current-password"
                             placeholder="Masukkan kata sandi"
-                            class="w-full min-h-[48px] rounded-[10px] border border-garis bg-permukaan pl-3.5 pr-12 text-base text-teks placeholder:text-teks-redup/60"
+                            class="w-full min-h-12 rounded-[8px] border border-garis bg-permukaan pl-4 pr-12 text-base text-teks placeholder:text-teks-redup/60"
                         >
                         <button
                             type="button"
@@ -108,11 +108,11 @@
                         </button>
                     </div>
                     @error('password')
-                        <p class="mt-1.5 text-sm text-bahaya">{{ $message }}</p>
+                        <p class="mt-2 text-sm text-bahaya">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <div class="flex items-center justify-between pt-0.5">
+                <div class="flex items-center justify-between pt-1">
                     <label for="remember" class="inline-flex items-center gap-2 text-sm text-teks-redup cursor-pointer">
                         <input
                             id="remember"
@@ -126,14 +126,14 @@
                 </div>
 
                 <div class="pt-1">
-                    <x-tombol type="submit" class="w-full min-h-[48px]">
+                    <x-tombol type="submit" class="w-full min-h-12">
                         <span>Masuk</span>
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5"/></svg>
                     </x-tombol>
                 </div>
             </form>
 
-            <div class="mt-6 pt-5 border-t border-garis flex flex-wrap items-center justify-between gap-2 text-xs text-teks-redup leading-relaxed">
+            <div class="mt-6 pt-6 border-t border-garis flex flex-wrap items-center justify-between gap-2 text-xs text-teks-redup leading-relaxed">
                 <p>Lupa kata sandi atau akun belum aktif? Hubungi admin sekolah untuk bantuan reset kata sandi.</p>
                 <span class="font-medium text-teks-redup/80 tabular-nums shrink-0">Nilaiku v{{ config('app.version') }}</span>
             </div>

@@ -6,13 +6,14 @@
         'cadangan' => ['bg' => 'bg-peringatan-lembut text-peringatan border-peringatan/20', 'ikon' => 'clock', 'default' => 'Cadangan'],
         'peringatan', 'belum_lengkap' => ['bg' => 'bg-peringatan-lembut text-peringatan border-peringatan/20', 'ikon' => 'alert', 'default' => 'Perhatian'],
         'gagal', 'bahaya', 'nonaktif_bahaya' => ['bg' => 'bg-bahaya-lembut text-bahaya border-bahaya/20', 'ikon' => 'x', 'default' => 'Gagal'],
+        'info' => ['bg' => 'bg-info-lembut text-info border-info/20', 'ikon' => 'dot', 'default' => 'Info'],
         'belum_dibuka' => ['bg' => 'bg-kertas text-teks-redup border-garis', 'ikon' => 'lock', 'default' => 'Belum dibuka'],
         'nonaktif' => ['bg' => 'bg-kertas text-teks-redup border-garis', 'ikon' => 'dot', 'default' => 'Nonaktif'],
         default => ['bg' => 'bg-kertas text-teks-redup border-garis', 'ikon' => 'dot', 'default' => 'Info'],
     };
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold leading-none {$config['bg']}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center gap-1 px-3 py-1 rounded-full border text-xs font-semibold leading-none {$config['bg']}"]) }}>
     @if ($config['ikon'] === 'check')
         <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10.5l3.5 3.5L15 7"/></svg>
     @elseif ($config['ikon'] === 'clock')

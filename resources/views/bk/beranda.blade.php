@@ -1,7 +1,7 @@
 <x-layouts.bk title="Beranda Guru BK">
-    <div class="mb-6 rounded-[20px] bg-tinta text-white pola-grid-tinta p-5 sm:p-6 flex items-center gap-3.5">
+    <div class="mb-6 rounded-[24px] bg-tinta text-white pola-grid-tinta p-4 sm:p-6 flex items-center gap-4">
         @if ($pengaturanSekolah->logoUrl())
-            <img src="{{ $pengaturanSekolah->logoUrl() }}" alt="Logo {{ $pengaturanSekolah->nama_sekolah }}" class="h-12 w-12 rounded-[10px] bg-white p-1 object-contain shrink-0">
+            <img src="{{ $pengaturanSekolah->logoUrl() }}" alt="Logo {{ $pengaturanSekolah->nama_sekolah }}" class="h-12 w-12 rounded-[8px] bg-white p-1 object-contain shrink-0">
         @else
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-kunyit text-teks font-judul text-xl font-bold">
                 {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
@@ -12,7 +12,7 @@
                 {{ $pengaturanSekolah->nama_sekolah }}
             </p>
             <h1 class="font-judul text-lg sm:text-2xl font-bold leading-snug">Halo, {{ auth()->user()->name }}</h1>
-            <p class="mt-0.5 text-xs sm:text-sm text-white/80">Anda dapat memantau nilai siswa, peringkat semester, dan daftar eligible SNBP (hanya baca).</p>
+            <p class="mt-1 text-xs sm:text-sm text-white/80">Anda dapat memantau nilai siswa, peringkat semester, dan daftar eligible SNBP (hanya baca).</p>
         </div>
     </div>
 

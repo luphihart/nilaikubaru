@@ -7,7 +7,7 @@
     {{-- Panel Error Permanen (Design.md 5.6) --}}
     @if (session('import_errors'))
         @php $errorsList = session('import_errors'); @endphp
-        <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-5 text-bahaya" role="alert">
+        <div class="mb-6 rounded-[16px] border border-bahaya/40 bg-bahaya-lembut p-6 text-bahaya" role="alert">
             <h2 class="font-judul text-base sm:text-lg font-bold flex items-center gap-2">
                 <svg class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path stroke-linecap="round" d="M7.5 7.5l5 5m0-5l-5 5"/></svg>
                 <span>Impor dibatalkan. Tidak ada nilai yang disimpan.</span>
@@ -40,7 +40,7 @@
     {{-- Panel Konfirmasi Timpa Nilai Lama --}}
     @if (session('konfirmasi_timpa_info'))
         @php $info = session('konfirmasi_timpa_info'); @endphp
-        <div class="mb-6 rounded-[16px] border border-peringatan/40 bg-peringatan-lembut p-5 text-peringatan">
+        <div class="mb-6 rounded-[16px] border border-peringatan/40 bg-peringatan-lembut p-6 text-peringatan">
             <h2 class="font-judul text-lg font-bold">Konfirmasi timpa nilai lama</h2>
             <p class="mt-1 text-sm">
                 Cakupan ini sudah memiliki <strong>{{ $info['jumlah_timpa'] }}</strong> nilai tersimpan
@@ -52,7 +52,7 @@
 
     {{-- Alur 3 Langkah (Design.md 5.6) --}}
     <div
-        class="rounded-[16px] border border-garis bg-permukaan p-5 sm:p-6"
+        class="rounded-[16px] border border-garis bg-permukaan p-4 sm:p-6"
         x-data="{
             ta: '{{ old('tahun_ajaran_id', $taTerpilih) }}',
             semester: '{{ old('semester', 1) }}',
@@ -106,7 +106,7 @@
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
                         <label for="tahun_ajaran_id" class="block text-sm font-medium text-teks mb-1">Tahun ajaran</label>
-                        <select id="tahun_ajaran_id" name="tahun_ajaran_id" x-model="ta" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="tahun_ajaran_id" name="tahun_ajaran_id" x-model="ta" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($tahunAjarans as $t)
                                 <option value="{{ $t->id }}">{{ $t->nama }}</option>
                             @endforeach
@@ -114,7 +114,7 @@
                     </div>
                     <div>
                         <label for="semester" class="block text-sm font-medium text-teks mb-1">Semester</label>
-                        <select id="semester" name="semester" x-model="semester" required class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="semester" name="semester" x-model="semester" required class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             <option value="1">Semester 1 (Kelas X)</option>
                             <option value="2">Semester 2 (Kelas X)</option>
                             <option value="3">Semester 3 (Kelas XI)</option>
@@ -124,7 +124,7 @@
                     </div>
                     <div>
                         <span class="block text-sm font-medium text-teks mb-1">Cakupan</span>
-                        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 min-h-[44px]">
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 min-h-10">
                             <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
                                 <input type="radio" name="cakupan" value="kelas" x-model="cakupan"> Per kelas
                             </label>
@@ -138,7 +138,7 @@
                     </div>
                     <div x-show="cakupan === 'kelas'">
                         <label for="kelas_id" class="block text-sm font-medium text-teks mb-1">Kelas</label>
-                        <select id="kelas_id" name="kelas_id" x-model="kelasId" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="kelas_id" name="kelas_id" x-model="kelasId" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             <template x-if="kelasTersaring.length === 0">
                                 <option value="">Belum ada kelas tingkat ini di TA terpilih</option>
                             </template>
@@ -150,14 +150,14 @@
                     </div>
                     <div x-show="cakupan === 'jurusan'" x-cloak>
                         <label for="jurusan_id" class="block text-sm font-medium text-teks mb-1">Jurusan</label>
-                        <select id="jurusan_id" name="jurusan_id" x-model="jurusanId" class="w-full min-h-[44px] rounded-[10px] border border-garis bg-permukaan px-3 text-base">
+                        <select id="jurusan_id" name="jurusan_id" x-model="jurusanId" class="w-full min-h-10 rounded-[8px] border border-garis bg-permukaan px-3 text-base">
                             @foreach ($jurusans as $j)
                                 <option value="{{ $j->id }}">{{ $j->kode }} — {{ $j->nama }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div x-show="cakupan === 'semua'" x-cloak class="flex items-end">
-                        <p class="w-full min-h-[44px] flex items-center rounded-[10px] border border-garis bg-kertas px-3 py-2 text-xs text-teks-redup">
+                        <p class="w-full min-h-10 flex items-center rounded-[8px] border border-garis bg-kertas px-3 py-2 text-xs text-teks-redup">
                             Mencakup seluruh siswa aktif tingkat ini dari semua jurusan sekaligus.
                         </p>
                     </div>
@@ -171,7 +171,7 @@
             </div>
 
             {{-- Langkah 2 --}}
-            <div class="pt-5 border-t border-garis">
+            <div class="pt-6 border-t border-garis">
                 <h2 class="font-judul text-lg font-semibold text-teks mb-3">2. Unggah file Excel</h2>
                 <input
                     id="file"
@@ -181,14 +181,14 @@
                     required
                     class="block w-full"
                 >
-                <p class="mt-1.5 text-xs text-teks-redup">Format .xls atau .xlsx, maksimal 5 MB. Jangan ubah baris judul kode mapel.</p>
+                <p class="mt-2 text-xs text-teks-redup">Format .xls atau .xlsx, maksimal 5 MB. Jangan ubah baris judul kode mapel.</p>
                 @error('file') <p class="mt-1 text-sm text-bahaya">{{ $message }}</p> @enderror
             </div>
 
             {{-- Langkah 3 --}}
-            <div class="pt-5 border-t border-garis space-y-3">
+            <div class="pt-6 border-t border-garis space-y-3">
                 <h2 class="font-judul text-lg font-semibold text-teks">3. Periksa dan simpan</h2>
-                <label class="flex items-center gap-2.5 text-sm text-teks cursor-pointer">
+                <label class="flex items-center gap-3 text-sm text-teks cursor-pointer">
                     <input type="checkbox" name="konfirmasi_timpa" value="1" @checked(old('konfirmasi_timpa') || session('konfirmasi_timpa_info')) class="h-4 w-4">
                     Ya, timpa nilai yang sudah ada jika cakupan ini pernah diimpor sebelumnya
                 </label>
@@ -201,7 +201,7 @@
 
     {{-- Riwayat Import --}}
     <div class="mt-8 rounded-[16px] border border-garis bg-permukaan overflow-hidden">
-        <div class="px-5 py-4 border-b border-garis">
+        <div class="px-6 py-4 border-b border-garis">
             <h2 class="font-judul text-lg font-semibold text-teks">Riwayat impor terakhir</h2>
         </div>
         @if ($riwayat->isEmpty())
